@@ -1,0 +1,8 @@
+[
+  {"key": "crm-sync-4.1.0", "integration_key": "crm_sync", "product_version": "4.1", "release_name": "CRM Contact Sync 4.1.0",
+   "summary": "Mapping editor gains field type hints; API request budget for the Growth plan set to 60 requests per minute.", "occurred_at": "2026-08-15T09:00:00Z", "visibility": "global"},
+  {"key": "crm-sync-4.2.0", "integration_key": "crm_sync", "product_version": "4.2", "release_name": "CRM Contact Sync 4.2.0",
+   "summary": "Default batch size lowered from 500 to 200 contacts; API request budgets raised (Growth 100/min, Enterprise 600/min); retry scheduler rewritten; refresh tokens of inactive connections now expire after 14 days.", "occurred_at": "2026-11-10T09:00:00Z", "visibility": "global"},
+  {"key": "crm-sync-4.2.0-incident-42", "integration_key": "crm_sync", "product_version": "4.2", "release_name": "Known issue 0042 published",
+   "summary": "Retry scheduler in 4.2.0 may retry before the Retry-After interval has elapsed after an HTTP 429. Workaround published; fix planned for 4.2.1.", "occurred_at": "2026-11-12T11:00:00Z", "visibility": "global"}
+]

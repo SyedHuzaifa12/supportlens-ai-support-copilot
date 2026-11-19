@@ -1,0 +1,4 @@
+# Direct dependencies of the Streamlit UI container (docker/Dockerfile.ui).
+# Deliberately tiny: no database driver, no provider SDKs, no application code.
+streamlit>=1.37
+httpx>=0.27

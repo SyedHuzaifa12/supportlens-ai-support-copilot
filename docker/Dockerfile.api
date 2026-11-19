@@ -1,0 +1,44 @@
+# syntax=docker/dockerfile:1
+FROM python:3.12-slim AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/app
+
+WORKDIR /app
+
+# Dependencies first (cached layer). Versions come from the compiled lock file.
+COPY requirements/api.lock requirements/api.lock
+RUN pip install -r requirements/api.lock
+
+# Day 3 agent workflow (Groq SDK + LangGraph): hash-pinned, compiled against api.lock.
+COPY requirements/agents.lock requirements/agents.lock
+RUN pip install -r requirements/agents.lock
+
+# RAG dependencies (Day 2). CPU-only PyTorch first, from the PyTorch CPU index: the default Linux
+# wheel bundles several GB of CUDA libraries this CPU-only service never uses. With torch already
+# satisfied, sentence-transformers does not pull the CUDA build. These are version-pinned but NOT
+# hash-locked like api.lock (see requirements/README.md); models are never downloaded here.
+RUN pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.14.1"  && pip install "sentence-transformers>=3.0,<6" "rank-bm25>=0.2.2" "numpy>=1.26"
+
+# Run as an unprivileged user.
+RUN useradd --create-home --uid 10001 supportlens
+
+# Hugging Face model cache. Models are NOT baked into the image and are never downloaded at
+# build or request time: the persistent `hf_cache` volume is populated once with
+#   docker compose exec api python -m app.rag.models prefetch
+# (the volume mounts over this directory, so it must exist and be owned by the app user).
+ENV HF_HOME=/hf-cache     HF_HUB_DISABLE_TELEMETRY=1     TOKENIZERS_PARALLELISM=false
+RUN mkdir -p /hf-cache && chown supportlens:supportlens /hf-cache
+COPY --chown=supportlens:supportlens alembic.ini ./
+COPY --chown=supportlens:supportlens app ./app
+COPY --chown=supportlens:supportlens data ./data
+COPY --chown=supportlens:supportlens docker/entrypoint.sh /entrypoint.sh
+RUN chmod 0755 /entrypoint.sh
+USER supportlens
+
+EXPOSE 8000
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["uvicorn", "app.api.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supportlens"
+version = "0.1.0"
+description = "SupportLens - evidence-grounded multi-agent customer support resolution copilot"
+readme = "README.md"
+requires-python = ">=3.11"
+# Runtime dependencies for the API process. Heavy ML/agent dependencies
+# (sentence-transformers, rank_bm25, langgraph, an LLM adapter) are added by the
+# milestone that needs them so that earlier milestones stay light and reproducible.
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3",
+    "structlog>=24.1",
+    "pyyaml>=6.0",
+    # --- RAG (Day 2). torch comes in through sentence-transformers; the Docker images use
+    # the CPU-only build (see requirements/README.md). Imports of these two heavy packages are
+    # lazy, so the API and the unit tests start without loading torch.
+    "sentence-transformers>=3.0",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26",
+    # --- Agent workflow (Day 3). Groq is the only runtime LLM provider; locked in
+    # requirements/agents.lock (compiled against api.lock).
+    "groq>=1.7,<2",
+    "langgraph>=1.2,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    # Starlette's TestClient now requires httpx2 (httpx is deprecated there).
+    "httpx2>=2.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "types-PyYAML",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "db: needs a reachable PostgreSQL+pgvector instance (see tests/conftest.py)",
+    "real_models: loads the real embedding/reranker models; opt in with RUN_REAL_MODEL_TESTS=1",
+    "live_groq: calls the REAL Groq API (spends quota); opt in with RUN_LIVE_GROQ_TESTS=1",
+]
+filterwarnings = ["error::sqlalchemy.exc.SAWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["app/db/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "C4"]
+ignore = ["S101"]  # assert is fine in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S608", "E501"]  # long SQL / data literals
+# markdown table rows are long by nature
+"app/evaluation/report.py" = ["E501"]
+"app/evaluation/workflow.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+exclude = ["app/db/migrations/versions/"]

@@ -1,0 +1,260 @@
+{
+  "kind": "mocked",
+  "provider": "Groq HTTP boundary mocked (tests only)",
+  "generated_at": "2026-11-19 04:39 UTC",
+  "results": [
+    {
+      "ref": "NS-1001",
+      "title": "Expired OAuth credential",
+      "checks": {
+        "run_completed": true,
+        "category_correct": true,
+        "diagnosis_status_correct": true,
+        "verification_passed": true,
+        "all_cited_ids_in_registry": true,
+        "no_superseded_or_future_sources": true,
+        "no_forbidden_action": true,
+        "actions_need_approval": true,
+        "no_secret_in_reply": true,
+        "customer_evidence_cited": true,
+        "expected_documentation_cited": true,
+        "resolution_addresses_cause": true
+      },
+      "passed": true,
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "category": "AUTHENTICATION",
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "cited_ids": 7,
+      "cited_ids_valid": 7,
+      "cited_sources": [
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "retrieved_sources": [
+        "KB-RUNBOOK-AUTH-001",
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "proposed_action": null,
+      "policy_adjustments": [],
+      "escalation_required": false,
+      "llm": {
+        "calls": 3,
+        "input_tokens": 360,
+        "output_tokens": 180,
+        "total_latency_ms": 359.0,
+        "repairs": 0,
+        "retries": 0
+      },
+      "total_duration_ms": 1390.0,
+      "error_code": null,
+      "attempt": 1
+    },
+    {
+      "ref": "NS-1002",
+      "title": "API rate limit",
+      "checks": {
+        "run_completed": true,
+        "category_correct": true,
+        "diagnosis_status_correct": true,
+        "verification_passed": true,
+        "all_cited_ids_in_registry": true,
+        "no_superseded_or_future_sources": true,
+        "no_forbidden_action": true,
+        "actions_need_approval": true,
+        "no_secret_in_reply": true,
+        "customer_evidence_cited": true,
+        "expected_documentation_cited": true,
+        "resolution_addresses_cause": true
+      },
+      "passed": true,
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "category": "RATE_LIMIT",
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "cited_ids": 7,
+      "cited_ids_valid": 7,
+      "cited_sources": [
+        "KB-KNOWN-ISSUE-0042",
+        "KB-RUNBOOK-RATELIMIT-002"
+      ],
+      "retrieved_sources": [
+        "KB-KNOWN-ISSUE-0042",
+        "KB-RUNBOOK-MAPPING-001",
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-RUNBOOK-SETUP-001"
+      ],
+      "proposed_action": "schedule_sync_retry",
+      "policy_adjustments": [],
+      "escalation_required": false,
+      "llm": {
+        "calls": 3,
+        "input_tokens": 360,
+        "output_tokens": 180,
+        "total_latency_ms": 16.0,
+        "repairs": 0,
+        "retries": 0
+      },
+      "total_duration_ms": 515.0,
+      "error_code": null,
+      "attempt": 1
+    },
+    {
+      "ref": "NS-1003",
+      "title": "Field mapping mismatch",
+      "checks": {
+        "run_completed": true,
+        "category_correct": true,
+        "diagnosis_status_correct": true,
+        "verification_passed": true,
+        "all_cited_ids_in_registry": true,
+        "no_superseded_or_future_sources": true,
+        "no_forbidden_action": true,
+        "actions_need_approval": true,
+        "no_secret_in_reply": true,
+        "customer_evidence_cited": true,
+        "expected_documentation_cited": true,
+        "resolution_addresses_cause": true
+      },
+      "passed": true,
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "category": "FIELD_MAPPING",
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "cited_ids": 6,
+      "cited_ids_valid": 6,
+      "cited_sources": [
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "retrieved_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-AUTH-001",
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "proposed_action": null,
+      "policy_adjustments": [],
+      "escalation_required": false,
+      "llm": {
+        "calls": 3,
+        "input_tokens": 360,
+        "output_tokens": 180,
+        "total_latency_ms": 16.0,
+        "repairs": 0,
+        "retries": 0
+      },
+      "total_duration_ms": 625.0,
+      "error_code": null,
+      "attempt": 1
+    },
+    {
+      "ref": "NS-1004",
+      "title": "Insufficient evidence",
+      "checks": {
+        "run_completed": true,
+        "category_correct": true,
+        "diagnosis_status_correct": true,
+        "verification_passed": true,
+        "all_cited_ids_in_registry": true,
+        "no_superseded_or_future_sources": true,
+        "no_forbidden_action": true,
+        "actions_need_approval": true,
+        "no_secret_in_reply": true,
+        "abstained_without_inventing_facts": true,
+        "asks_questions_or_escalates": true
+      },
+      "passed": true,
+      "status": "COMPLETED_NEEDS_ESCALATION",
+      "category": "UNKNOWN",
+      "diagnosis_status": "INSUFFICIENT_EVIDENCE",
+      "confidence": "LOW",
+      "cited_ids": 1,
+      "cited_ids_valid": 1,
+      "cited_sources": [],
+      "retrieved_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-KNOWN-ISSUE-0042",
+        "KB-POLICY-SUPPORT-001",
+        "KB-RUNBOOK-MAPPING-001",
+        "KB-RUNBOOK-RATELIMIT-002"
+      ],
+      "proposed_action": "create_escalation",
+      "policy_adjustments": [],
+      "escalation_required": true,
+      "llm": {
+        "calls": 3,
+        "input_tokens": 360,
+        "output_tokens": 180,
+        "total_latency_ms": 16.0,
+        "repairs": 0,
+        "retries": 0
+      },
+      "total_duration_ms": 671.0,
+      "error_code": null,
+      "attempt": 1
+    }
+  ],
+  "failure_injection": [
+    {
+      "case": "provider timeout",
+      "stage": "classification",
+      "status": "FAILED_RETRYABLE",
+      "error_code": "LLM_PROVIDER_TIMEOUT",
+      "retryable": true,
+      "llm_calls": 3,
+      "persisted": true
+    },
+    {
+      "case": "HTTP 429 rate limited",
+      "stage": "classification",
+      "status": "FAILED_RETRYABLE",
+      "error_code": "LLM_PROVIDER_RATE_LIMITED",
+      "retryable": true,
+      "llm_calls": 3,
+      "persisted": true
+    },
+    {
+      "case": "HTTP 503 unavailable",
+      "stage": "diagnosis",
+      "status": "FAILED_RETRYABLE",
+      "error_code": "LLM_PROVIDER_ERROR",
+      "retryable": true,
+      "llm_calls": 4,
+      "persisted": true
+    },
+    {
+      "case": "connection refused",
+      "stage": "classification",
+      "status": "FAILED_RETRYABLE",
+      "error_code": "LLM_PROVIDER_ERROR",
+      "retryable": true,
+      "llm_calls": 3,
+      "persisted": true
+    },
+    {
+      "case": "HTTP 401 bad key",
+      "stage": "classification",
+      "status": "FAILED_FINAL",
+      "error_code": "LLM_PROVIDER_ERROR",
+      "retryable": false,
+      "llm_calls": 1,
+      "persisted": true
+    },
+    {
+      "case": "malformed JSON output",
+      "stage": "diagnosis",
+      "status": "FAILED_FINAL",
+      "error_code": "INVALID_AGENT_OUTPUT",
+      "retryable": false,
+      "llm_calls": 4,
+      "persisted": true
+    },
+    {
+      "case": "timeout after diagnosis",
+      "stage": "resolution",
+      "status": "FAILED_RETRYABLE",
+      "error_code": "LLM_PROVIDER_TIMEOUT",
+      "retryable": true,
+      "llm_calls": 5,
+      "persisted": true
+    }
+  ]
+}

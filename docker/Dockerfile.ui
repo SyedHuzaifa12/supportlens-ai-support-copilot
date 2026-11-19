@@ -1,0 +1,22 @@
+# syntax=docker/dockerfile:1
+# The UI container intentionally carries only Streamlit + httpx: no DB driver, no provider
+# SDKs, no application services. It can only reach the system through the HTTP API.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /ui
+
+COPY requirements/ui.lock requirements/ui.lock
+RUN pip install -r requirements/ui.lock
+
+RUN useradd --create-home --uid 10001 supportlens
+COPY --chown=supportlens:supportlens app/ui/ ./
+USER supportlens
+
+EXPOSE 8501
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0", \
+     "--server.headless=true", "--browser.gatherUsageStats=false"]

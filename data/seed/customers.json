@@ -1,0 +1,8 @@
+[
+  {"tenant": "tenant_northstar", "external_ref": "CUST-1001", "name": "Acme Logistics", "plan": "Growth", "product_version": "4.2", "status": "active", "created_at": "2026-02-02T10:00:00Z"},
+  {"tenant": "tenant_northstar", "external_ref": "CUST-1002", "name": "Bluebird Retail", "plan": "Enterprise", "product_version": "4.2", "status": "active", "created_at": "2026-02-09T10:00:00Z"},
+  {"tenant": "tenant_northstar", "external_ref": "CUST-1003", "name": "Cedar Health Supplies", "plan": "Growth", "product_version": "4.1", "status": "active", "created_at": "2026-03-16T10:00:00Z"},
+  {"tenant": "tenant_northstar", "external_ref": "CUST-1004", "name": "Delta Freight Co", "plan": "Starter", "product_version": "4.2", "status": "active", "created_at": "2026-05-04T10:00:00Z"},
+  {"tenant": "tenant_orbit", "external_ref": "CUST-2001", "name": "Evergreen Outfitters", "plan": "Growth", "product_version": "4.2", "status": "active", "created_at": "2026-03-03T10:00:00Z"},
+  {"tenant": "tenant_orbit", "external_ref": "CUST-2002", "name": "Fjord Analytics", "plan": "Enterprise", "product_version": "4.2", "status": "active", "created_at": "2026-04-20T10:00:00Z"}
+]

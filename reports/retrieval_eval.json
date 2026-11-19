@@ -1,0 +1,6427 @@
+{
+  "generated_at": "2026-11-18 16:54 UTC",
+  "environment": {
+    "dataset_path": "golden_queries.jsonl",
+    "dataset_sha256": "8e05a4d14591eff5a5b8ec58b212c0300a26b2216ad6cd45fc04f6c96d514de0",
+    "embedding": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dimension": 384
+    },
+    "reranker": {
+      "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    },
+    "settings": {
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "reranker_enabled": true,
+      "chunk_size_tokens": 450,
+      "chunk_overlap_tokens": 80,
+      "dense_top_k": 12,
+      "bm25_top_k": 12,
+      "rrf_k": 60,
+      "reranker_candidate_top_n": 20,
+      "eval_final_top_k": 10,
+      "production_final_top_k": 5,
+      "eval_as_of": "2026-11-17T14:00:00+00:00"
+    },
+    "cold_start_ms": 12780.443047000063
+  },
+  "corpus": {
+    "documents": 15,
+    "chunks": 55,
+    "chunk_tokens": {
+      "min": 8,
+      "mean": 49.0,
+      "max": 141
+    }
+  },
+  "aggregate": {
+    "queries": 47,
+    "answerable": 39,
+    "systems": {
+      "dense_only": {
+        "hit@1": 0.8717948717948718,
+        "hit@3": 0.9743589743589743,
+        "hit@5": 1.0,
+        "recall@1": 0.717948717948718,
+        "recall@3": 0.9230769230769231,
+        "recall@5": 0.9743589743589743,
+        "mrr": 0.9209401709401709,
+        "ndcg@5": 0.9078346933093485,
+        "section_hit@5": 0.8857142857142857,
+        "section_queries": 35,
+        "forbidden_violations_top5": 0
+      },
+      "bm25_only": {
+        "hit@1": 0.8974358974358975,
+        "hit@3": 0.9743589743589743,
+        "hit@5": 0.9743589743589743,
+        "recall@1": 0.7435897435897436,
+        "recall@3": 0.9743589743589743,
+        "recall@5": 0.9743589743589743,
+        "mrr": 0.9316239316239316,
+        "ndcg@5": 0.9405533409305411,
+        "section_hit@5": 0.9142857142857143,
+        "section_queries": 35,
+        "forbidden_violations_top5": 0
+      },
+      "rrf": {
+        "hit@1": 0.9487179487179487,
+        "hit@3": 0.9743589743589743,
+        "hit@5": 1.0,
+        "recall@1": 0.7948717948717948,
+        "recall@3": 0.9615384615384616,
+        "recall@5": 0.9871794871794872,
+        "mrr": 0.967948717948718,
+        "ndcg@5": 0.9619024380181201,
+        "section_hit@5": 0.9428571428571428,
+        "section_queries": 35,
+        "forbidden_violations_top5": 0
+      },
+      "rrf_rerank": {
+        "hit@1": 0.9487179487179487,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@1": 0.7948717948717948,
+        "recall@3": 0.9743589743589743,
+        "recall@5": 1.0,
+        "mrr": 0.9743589743589743,
+        "ndcg@5": 0.9727182288965949,
+        "section_hit@5": 0.9428571428571428,
+        "section_queries": 35,
+        "forbidden_violations_top5": 0
+      }
+    },
+    "by_category": {
+      "cross_tenant_leak": {
+        "queries": 2,
+        "answerable": 0,
+        "dense_only_hit@3": null,
+        "bm25_only_hit@3": null,
+        "rrf_hit@3": null,
+        "rrf_rerank_hit@3": null,
+        "rrf_rerank_mrr": null
+      },
+      "error_code": {
+        "queries": 4,
+        "answerable": 4,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 1.0
+      },
+      "escalation": {
+        "queries": 1,
+        "answerable": 1,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 1.0
+      },
+      "faq": {
+        "queries": 4,
+        "answerable": 4,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 1.0
+      },
+      "future_doc": {
+        "queries": 3,
+        "answerable": 1,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 1.0
+      },
+      "known_issue": {
+        "queries": 2,
+        "answerable": 2,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 1.0
+      },
+      "other_integration": {
+        "queries": 3,
+        "answerable": 3,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 1.0
+      },
+      "out_of_domain": {
+        "queries": 3,
+        "answerable": 0,
+        "dense_only_hit@3": null,
+        "bm25_only_hit@3": null,
+        "rrf_hit@3": null,
+        "rrf_rerank_hit@3": null,
+        "rrf_rerank_mrr": null
+      },
+      "paraphrase": {
+        "queries": 6,
+        "answerable": 6,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 0.9166666666666666
+      },
+      "policy": {
+        "queries": 7,
+        "answerable": 7,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 0.8571428571428571,
+        "rrf_hit@3": 0.8571428571428571,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 0.9285714285714286
+      },
+      "setup": {
+        "queries": 3,
+        "answerable": 3,
+        "dense_only_hit@3": 0.6666666666666666,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 1.0
+      },
+      "stale_version": {
+        "queries": 1,
+        "answerable": 0,
+        "dense_only_hit@3": null,
+        "bm25_only_hit@3": null,
+        "rrf_hit@3": null,
+        "rrf_rerank_hit@3": null,
+        "rrf_rerank_mrr": null
+      },
+      "tenant_private": {
+        "queries": 4,
+        "answerable": 4,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 1.0
+      },
+      "version_specific": {
+        "queries": 4,
+        "answerable": 4,
+        "dense_only_hit@3": 1.0,
+        "bm25_only_hit@3": 1.0,
+        "rrf_hit@3": 1.0,
+        "rrf_rerank_hit@3": 1.0,
+        "rrf_rerank_mrr": 1.0
+      }
+    },
+    "latency_ms": {
+      "p50": 1073.6723579998397,
+      "p95": 1671.1233879998417,
+      "max": 2452.3757670001487,
+      "mean": 1167.643311425531
+    },
+    "forbidden_anywhere_violations": 0,
+    "non_real_reranker_queries": 0,
+    "degraded_queries": 0,
+    "top_rerank_score": {
+      "answerable": {
+        "n": 39,
+        "min": -1.6367545127868652,
+        "mean": 5.687801288775145,
+        "max": 9.43397331237793
+      },
+      "unanswerable": {
+        "n": 8,
+        "min": -11.286396980285645,
+        "mean": -8.728132128715515,
+        "max": -6.849965572357178
+      }
+    },
+    "failures_top5": [],
+    "rerank_rank_changes": {
+      "improved": 2,
+      "worsened": 1,
+      "unchanged": 36
+    }
+  },
+  "gates": [
+    {
+      "gate": "rrf_rerank hit@5 >= 0.90",
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "gate": "rrf_rerank MRR >= 0.70",
+      "value": 0.9743589743589743,
+      "passed": true
+    },
+    {
+      "gate": "no forbidden source retrieved at any stage (all queries)",
+      "value": 0,
+      "passed": true
+    },
+    {
+      "gate": "real cross-encoder used for every query (no fallback)",
+      "value": 0,
+      "passed": true
+    },
+    {
+      "gate": "no degraded retrieval on any query",
+      "value": 0,
+      "passed": true
+    }
+  ],
+  "queries": [
+    {
+      "id": "auth-01",
+      "category": "error_code",
+      "answerable": true,
+      "query": "Connector shows auth_expired and the logs say invalid_grant. What should the customer do?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 5.863899230957031,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": 5.863899230957031
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 5.061195373535156
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": 3.535454273223877
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": 0.7340742349624634
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > What do the connector statuses mean?",
+          "score": 0.18455323576927185
+        }
+      ],
+      "latency_ms": 1549.0169659999538,
+      "stage_latency_ms": {
+        "prepare": 0.11,
+        "query_embedding": 65.03,
+        "dense": 115.1,
+        "bm25": 29.07,
+        "rrf": 0.26,
+        "rerank": 1403.65,
+        "context": 0.19,
+        "total": 1548.49
+      }
+    },
+    {
+      "id": "auth-02",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "Why does pressing the Retry connection button keep failing after the OAuth token was revoked?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420",
+            "KB-POLICY-SUPPORT-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 5.374427795410156,
+      "top_rrf_score": 0.03252247488101534,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 5.374427795410156
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": 4.2811479568481445
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": 3.341330051422119
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": 1.9951813220977783
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Escalation",
+          "score": 1.405470609664917
+        }
+      ],
+      "latency_ms": 1045.4499660002057,
+      "stage_latency_ms": {
+        "prepare": 0.06,
+        "query_embedding": 48.41,
+        "dense": 57.52,
+        "bm25": 6.91,
+        "rrf": 0.18,
+        "rerank": 979.89,
+        "context": 0.15,
+        "total": 1044.76
+      }
+    },
+    {
+      "id": "auth-03",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "The CRM admin who originally set up the integration left the company and now nothing syncs.",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RELEASE-420",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RELEASE-420",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RELEASE-420",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 0.6694741249084473,
+      "top_rrf_score": 0.0315136476426799,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Escalation",
+          "score": 0.6694741249084473
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -0.6031787395477295
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Prerequisites",
+          "score": -2.4986748695373535
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Connecting",
+          "score": -2.6305594444274902
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Initial sync",
+          "score": -2.7189173698425293
+        }
+      ],
+      "latency_ms": 1390.1905109999007,
+      "stage_latency_ms": {
+        "prepare": 0.06,
+        "query_embedding": 65.17,
+        "dense": 81.5,
+        "bm25": 8.25,
+        "rrf": 0.4,
+        "rerank": 1299.34,
+        "context": 0.18,
+        "total": 1389.78
+      }
+    },
+    {
+      "id": "auth-04",
+      "category": "version_specific",
+      "answerable": true,
+      "query": "Refresh token expires after 14 days of inactivity - which versions does that apply to?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RELEASE-420",
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8503449055347546,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 3.622159004211426,
+      "top_rrf_score": 0.030886196246139225,
+      "final_sections": [
+        {
+          "source": "KB-RELEASE-420",
+          "section": "CRM Contact Sync 4.2.0 Release Notes > Changes",
+          "score": 3.622159004211426
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": 0.6926661729812622
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": -1.9953761100769043
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -2.233417510986328
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": -7.545517921447754
+        }
+      ],
+      "latency_ms": 1139.4680109999626,
+      "stage_latency_ms": {
+        "prepare": 0.06,
+        "query_embedding": 48.96,
+        "dense": 59.04,
+        "bm25": 4.65,
+        "rrf": 0.18,
+        "rerank": 1074.41,
+        "context": 0.34,
+        "total": 1138.72
+      }
+    },
+    {
+      "id": "auth-05",
+      "category": "policy",
+      "answerable": true,
+      "query": "Can we schedule a sync retry for a connector whose status is auth_expired?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-POLICY-ACTIONS-001",
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 9.28138256072998,
+      "top_rrf_score": 0.03252247488101534,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": 9.28138256072998
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": 7.672572612762451
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 6.809324264526367
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": 5.258324146270752
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Escalation",
+          "score": 3.6016488075256348
+        }
+      ],
+      "latency_ms": 1553.421427999865,
+      "stage_latency_ms": {
+        "prepare": 0.1,
+        "query_embedding": 86.08,
+        "dense": 95.63,
+        "bm25": 6.55,
+        "rrf": 0.16,
+        "rerank": 1450.35,
+        "context": 0.18,
+        "total": 1553.0
+      }
+    },
+    {
+      "id": "auth-06",
+      "category": "escalation",
+      "answerable": true,
+      "query": "Customer reauthorised the connector but it still shows auth_expired. What next?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 5.210733413696289,
+      "top_rrf_score": 0.03252247488101534,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 5.210733413696289
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": 4.727238655090332
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": 4.491943836212158
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": 3.590386390686035
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Escalation",
+          "score": 2.9292545318603516
+        }
+      ],
+      "latency_ms": 1407.1152000001348,
+      "stage_latency_ms": {
+        "prepare": 0.06,
+        "query_embedding": 46.92,
+        "dense": 56.81,
+        "bm25": 6.81,
+        "rrf": 0.15,
+        "rerank": 1342.03,
+        "context": 0.3,
+        "total": 1406.2
+      }
+    },
+    {
+      "id": "auth-07",
+      "category": "error_code",
+      "answerable": true,
+      "query": "invalid_grant",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-FAQ-SYNC-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RELEASE-420",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RELEASE-420",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 4.79892635345459,
+      "top_rrf_score": 0.03252247488101534,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 4.79892635345459
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": 4.786141395568848
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": 3.4984347820281982
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Symptoms",
+          "score": -8.687844276428223
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Connecting",
+          "score": -10.616131782531738
+        }
+      ],
+      "latency_ms": 1000.3370499998709,
+      "stage_latency_ms": {
+        "prepare": 0.08,
+        "query_embedding": 64.81,
+        "dense": 78.66,
+        "bm25": 6.89,
+        "rrf": 0.28,
+        "rerank": 912.92,
+        "context": 0.36,
+        "total": 999.27
+      }
+    },
+    {
+      "id": "rl-01",
+      "category": "error_code",
+      "answerable": true,
+      "query": "Connector status rate_limited, sync events show http_429 with Retry-After 900",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-KNOWN-ISSUE-0042"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 7.884619235992432,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Symptoms",
+          "score": 7.884619235992432
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Correct behaviour on HTTP 429",
+          "score": 5.475133419036865
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Description",
+          "score": 4.89699649810791
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": 4.712064743041992
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > How to recognise it",
+          "score": 4.265475273132324
+        }
+      ],
+      "latency_ms": 858.2967779998398,
+      "stage_latency_ms": {
+        "prepare": 0.08,
+        "query_embedding": 45.07,
+        "dense": 57.25,
+        "bm25": 4.96,
+        "rrf": 0.13,
+        "rerank": 794.57,
+        "context": 0.29,
+        "total": 857.33
+      }
+    },
+    {
+      "id": "rl-02",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "Retries are going out every minute or two even though the server told us to wait fifteen minutes.",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-KNOWN-ISSUE-0042"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 1.7013226747512817,
+      "top_rrf_score": 0.03177805800756621,
+      "final_sections": [
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Description",
+          "score": 1.7013226747512817
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > How to recognise it",
+          "score": -4.027174949645996
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Workaround",
+          "score": -4.048247337341309
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Correct behaviour on HTTP 429",
+          "score": -4.532248497009277
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Resolution",
+          "score": -5.408725738525391
+        }
+      ],
+      "latency_ms": 1571.9506709999678,
+      "stage_latency_ms": {
+        "prepare": 0.08,
+        "query_embedding": 74.5,
+        "dense": 88.81,
+        "bm25": 16.08,
+        "rrf": 0.52,
+        "rerank": 1465.14,
+        "context": 0.23,
+        "total": 1570.91
+      }
+    },
+    {
+      "id": "rl-03",
+      "category": "version_specific",
+      "answerable": true,
+      "query": "How many requests per minute does the Growth plan get?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-RELEASE-420"
+      ],
+      "must_not_retrieve": [
+        "KB-RUNBOOK-RATELIMIT-001",
+        "KB-RELEASE-410",
+        "KB-RELEASE-430"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-FAQ-SYNC-001",
+            "KB-KNOWN-ISSUE-0042",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 5.77034854888916,
+      "top_rrf_score": 0.03225806451612903,
+      "final_sections": [
+        {
+          "source": "KB-RELEASE-420",
+          "section": "CRM Contact Sync 4.2.0 Release Notes > Changes",
+          "score": 5.77034854888916
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Request budgets (4.2)",
+          "score": 2.5884337425231934
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > How often does the sync run?",
+          "score": 1.437121868133545
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Prerequisites",
+          "score": -7.161240100860596
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Correct behaviour on HTTP 429",
+          "score": -10.511167526245117
+        }
+      ],
+      "latency_ms": 781.9317319999755,
+      "stage_latency_ms": {
+        "prepare": 0.31,
+        "query_embedding": 39.33,
+        "dense": 48.33,
+        "bm25": 6.66,
+        "rrf": 0.15,
+        "rerank": 725.46,
+        "context": 0.16,
+        "total": 781.13
+      }
+    },
+    {
+      "id": "rl-04",
+      "category": "version_specific",
+      "answerable": true,
+      "query": "How many requests per minute does the Growth plan get?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-RELEASE-420"
+      ],
+      "must_not_retrieve": [
+        "KB-RUNBOOK-RATELIMIT-001",
+        "KB-RELEASE-410",
+        "KB-RELEASE-430"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-FAQ-SYNC-001",
+            "KB-KNOWN-ISSUE-0042",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 5.77034854888916,
+      "top_rrf_score": 0.03225806451612903,
+      "final_sections": [
+        {
+          "source": "KB-RELEASE-420",
+          "section": "CRM Contact Sync 4.2.0 Release Notes > Changes",
+          "score": 5.77034854888916
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Request budgets (4.2)",
+          "score": 2.5884337425231934
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > How often does the sync run?",
+          "score": 1.437121868133545
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Prerequisites",
+          "score": -7.161240100860596
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Correct behaviour on HTTP 429",
+          "score": -10.511167526245117
+        }
+      ],
+      "latency_ms": 939.438298999903,
+      "stage_latency_ms": {
+        "prepare": 0.05,
+        "query_embedding": 42.55,
+        "dense": 58.86,
+        "bm25": 9.08,
+        "rrf": 0.19,
+        "rerank": 869.92,
+        "context": 0.33,
+        "total": 938.58
+      }
+    },
+    {
+      "id": "rl-05",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "How long should we wait between retries if there is no Retry-After header?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-RATELIMIT-002"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 5.528013229370117,
+      "top_rrf_score": 0.03177805800756621,
+      "final_sections": [
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Description",
+          "score": 5.528013229370117
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Correct behaviour on HTTP 429",
+          "score": 5.412635803222656
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Workaround",
+          "score": 4.333376884460449
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > How to recognise it",
+          "score": 2.7980058193206787
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Resolution",
+          "score": 2.4414477348327637
+        }
+      ],
+      "latency_ms": 1073.6723579998397,
+      "stage_latency_ms": {
+        "prepare": 0.1,
+        "query_embedding": 72.65,
+        "dense": 87.4,
+        "bm25": 5.36,
+        "rrf": 0.14,
+        "rerank": 979.56,
+        "context": 0.31,
+        "total": 1072.99
+      }
+    },
+    {
+      "id": "rl-06",
+      "category": "policy",
+      "answerable": true,
+      "query": "Can support trigger a retry right after the connector got throttled?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-POLICY-ACTIONS-001",
+        "KB-RUNBOOK-RATELIMIT-002"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 4.993029594421387,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": 4.993029594421387
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Resolution",
+          "score": 4.073799133300781
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Workaround",
+          "score": 3.343972682952881
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Symptoms",
+          "score": -3.8801393508911133
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -3.976773500442505
+        }
+      ],
+      "latency_ms": 1117.3222599998098,
+      "stage_latency_ms": {
+        "prepare": 0.07,
+        "query_embedding": 42.43,
+        "dense": 55.01,
+        "bm25": 4.62,
+        "rrf": 0.15,
+        "rerank": 1056.76,
+        "context": 0.21,
+        "total": 1116.86
+      }
+    },
+    {
+      "id": "rl-07",
+      "category": "stale_version",
+      "answerable": false,
+      "query": "What is the Growth plan request limit?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [],
+      "must_not_retrieve": [
+        "KB-RUNBOOK-RATELIMIT-001",
+        "KB-RELEASE-410",
+        "KB-RELEASE-430"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-POLICY-ACTIONS-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-POLICY-ACTIONS-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -8.30798053741455,
+      "top_rrf_score": 0.032266458495966696,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Prerequisites",
+          "score": -8.30798053741455
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > How often does the sync run?",
+          "score": -9.343158721923828
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > Can we sync more often to catch up?",
+          "score": -11.143938064575195
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Audit",
+          "score": -11.364419937133789
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Approval",
+          "score": -11.382123947143555
+        }
+      ],
+      "latency_ms": 731.341281000141,
+      "stage_latency_ms": {
+        "prepare": 0.05,
+        "query_embedding": 52.72,
+        "dense": 62.68,
+        "bm25": 7.34,
+        "rrf": 0.14,
+        "rerank": 660.07,
+        "context": 0.34,
+        "total": 730.67
+      }
+    },
+    {
+      "id": "rl-08",
+      "category": "version_specific",
+      "answerable": true,
+      "query": "What is the default batch size for syncing contacts?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RELEASE-420"
+      ],
+      "must_not_retrieve": [
+        "KB-RELEASE-410"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.484184265136719,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RELEASE-420",
+          "section": "CRM Contact Sync 4.2.0 Release Notes > Changes",
+          "score": 6.484184265136719
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Resolution",
+          "score": 4.636231899261475
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Initial sync",
+          "score": -0.08152531087398529
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > How often does the sync run?",
+          "score": -1.3901052474975586
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Workaround",
+          "score": -2.4773716926574707
+        }
+      ],
+      "latency_ms": 847.6768130001346,
+      "stage_latency_ms": {
+        "prepare": 0.07,
+        "query_embedding": 39.44,
+        "dense": 47.55,
+        "bm25": 5.51,
+        "rrf": 0.2,
+        "rerank": 793.71,
+        "context": 0.16,
+        "total": 847.26
+      }
+    },
+    {
+      "id": "ki-01",
+      "category": "known_issue",
+      "answerable": true,
+      "query": "When will the Retry-After bug in the retry scheduler be fixed?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-KNOWN-ISSUE-0042"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.528468132019043,
+      "top_rrf_score": 0.032018442622950824,
+      "final_sections": [
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Status",
+          "score": 6.528468132019043
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Description",
+          "score": 5.2708306312561035
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Workaround",
+          "score": 5.201790809631348
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > How to recognise it",
+          "score": 4.062925338745117
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Affected",
+          "score": 3.949099540710449
+        }
+      ],
+      "latency_ms": 843.67158200007,
+      "stage_latency_ms": {
+        "prepare": 0.06,
+        "query_embedding": 44.56,
+        "dense": 54.02,
+        "bm25": 4.7,
+        "rrf": 0.13,
+        "rerank": 783.99,
+        "context": 0.18,
+        "total": 843.13
+      }
+    },
+    {
+      "id": "ki-02",
+      "category": "known_issue",
+      "answerable": true,
+      "query": "Is there a workaround for the retry scheduler ignoring Retry-After?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-KNOWN-ISSUE-0042"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 9.43397331237793,
+      "top_rrf_score": 0.03252247488101534,
+      "final_sections": [
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Workaround",
+          "score": 9.43397331237793
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Description",
+          "score": 6.768287658691406
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Status",
+          "score": 6.2212443351745605
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > How to recognise it",
+          "score": 6.0822601318359375
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Affected",
+          "score": 5.849973201751709
+        }
+      ],
+      "latency_ms": 1030.0030680000418,
+      "stage_latency_ms": {
+        "prepare": 0.06,
+        "query_embedding": 46.96,
+        "dense": 54.59,
+        "bm25": 4.96,
+        "rrf": 0.43,
+        "rerank": 968.69,
+        "context": 0.32,
+        "total": 1029.12
+      }
+    },
+    {
+      "id": "ki-03",
+      "category": "future_doc",
+      "answerable": false,
+      "query": "Is the Growth request budget going up to 200 requests per minute?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [],
+      "must_not_retrieve": [
+        "KB-RELEASE-430"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -7.882631301879883,
+      "top_rrf_score": 0.03252247488101534,
+      "final_sections": [
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > How often does the sync run?",
+          "score": -7.882631301879883
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Prerequisites",
+          "score": -10.710135459899902
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > Can we sync more often to catch up?",
+          "score": -10.974828720092773
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -11.369399070739746
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Audit",
+          "score": -11.384596824645996
+        }
+      ],
+      "latency_ms": 944.7294980000152,
+      "stage_latency_ms": {
+        "prepare": 0.08,
+        "query_embedding": 66.26,
+        "dense": 79.23,
+        "bm25": 4.97,
+        "rrf": 0.14,
+        "rerank": 859.07,
+        "context": 0.19,
+        "total": 943.73
+      }
+    },
+    {
+      "id": "map-01",
+      "category": "error_code",
+      "answerable": true,
+      "query": "field_validation_failed on property renewal_date with value 31/12/2026",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 7.7481842041015625,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Symptoms of a mapping mismatch",
+          "score": 7.7481842041015625
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Supported type conversions",
+          "score": -2.755828857421875
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > How mapping works",
+          "score": -4.0433244705200195
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Resolution",
+          "score": -5.673408031463623
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -9.171334266662598
+        }
+      ],
+      "latency_ms": 1503.8928189999297,
+      "stage_latency_ms": {
+        "prepare": 0.14,
+        "query_embedding": 45.12,
+        "dense": 53.74,
+        "bm25": 4.15,
+        "rrf": 0.13,
+        "rerank": 1444.97,
+        "context": 0.18,
+        "total": 1503.36
+      }
+    },
+    {
+      "id": "map-02",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "A few contacts are missing in the CRM while the rest sync fine; their dates are written day/month/year.",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 2.568171977996826,
+      "top_rrf_score": 0.03252247488101534,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Symptoms of a mapping mismatch",
+          "score": 2.568171977996826
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > Why are contacts missing in the CRM?",
+          "score": 1.0945050716400146
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": -1.1053216457366943
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > How mapping works",
+          "score": -1.6816258430480957
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Initial sync",
+          "score": -1.7979376316070557
+        }
+      ],
+      "latency_ms": 1117.48795099993,
+      "stage_latency_ms": {
+        "prepare": 0.08,
+        "query_embedding": 55.77,
+        "dense": 65.35,
+        "bm25": 4.27,
+        "rrf": 0.26,
+        "rerank": 1046.72,
+        "context": 0.19,
+        "total": 1116.91
+      }
+    },
+    {
+      "id": "map-03",
+      "category": "future_doc",
+      "answerable": true,
+      "query": "Does the connector convert locale-specific date formats automatically?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "must_not_retrieve": [
+        "KB-RELEASE-430"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 5.183509826660156,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Supported type conversions",
+          "score": 5.183509826660156
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -7.005670070648193
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Resolution",
+          "score": -9.231783866882324
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": -9.959778785705566
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > How mapping works",
+          "score": -10.118924140930176
+        }
+      ],
+      "latency_ms": 1153.6744999998518,
+      "stage_latency_ms": {
+        "prepare": 0.06,
+        "query_embedding": 39.97,
+        "dense": 48.42,
+        "bm25": 4.86,
+        "rrf": 0.14,
+        "rerank": 1098.94,
+        "context": 0.32,
+        "total": 1152.78
+      }
+    },
+    {
+      "id": "map-04",
+      "category": "future_doc",
+      "answerable": false,
+      "query": "When will locale-aware date parsing be released?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [],
+      "must_not_retrieve": [
+        "KB-RELEASE-430"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RELEASE-420",
+            "KB-POLICY-ACTIONS-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RELEASE-420",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RELEASE-420",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RELEASE-420",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -8.81159782409668,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Supported type conversions",
+          "score": -8.81159782409668
+        },
+        {
+          "source": "KB-RELEASE-420",
+          "section": "CRM Contact Sync 4.2.0 Release Notes",
+          "score": -9.621284484863281
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Status",
+          "score": -10.093290328979492
+        },
+        {
+          "source": "KB-RELEASE-420",
+          "section": "CRM Contact Sync 4.2.0 Release Notes > Changes",
+          "score": -11.020406723022461
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": -11.226558685302734
+        }
+      ],
+      "latency_ms": 883.9455639999869,
+      "stage_latency_ms": {
+        "prepare": 0.09,
+        "query_embedding": 73.54,
+        "dense": 83.42,
+        "bm25": 7.28,
+        "rrf": 0.14,
+        "rerank": 792.15,
+        "context": 0.25,
+        "total": 883.38
+      }
+    },
+    {
+      "id": "map-05",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "What values are accepted when mapping a text field to an enum property?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 0.01725016161799431,
+      "top_rrf_score": 0.031746031746031744,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Supported type conversions",
+          "score": 0.01725016161799431
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Symptoms of a mapping mismatch",
+          "score": -4.750157356262207
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > How mapping works",
+          "score": -4.994379997253418
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Resolution",
+          "score": -5.457965850830078
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Related documents",
+          "score": -10.552667617797852
+        }
+      ],
+      "latency_ms": 860.2436779999607,
+      "stage_latency_ms": {
+        "prepare": 0.07,
+        "query_embedding": 66.84,
+        "dense": 76.12,
+        "bm25": 6.12,
+        "rrf": 0.14,
+        "rerank": 777.14,
+        "context": 0.16,
+        "total": 859.78
+      }
+    },
+    {
+      "id": "faq-01",
+      "category": "faq",
+      "answerable": true,
+      "query": "How often does the contact sync run by default and can Starter customers change it?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-FAQ-SYNC-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 8.333805084228516,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > How often does the sync run?",
+          "score": 8.333805084228516
+        },
+        {
+          "source": "KB-RELEASE-420",
+          "section": "CRM Contact Sync 4.2.0 Release Notes > Changes",
+          "score": 3.8161745071411133
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > Can we sync more often to catch up?",
+          "score": 0.5453218221664429
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Initial sync",
+          "score": -0.6170101165771484
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Resolution",
+          "score": -1.1064329147338867
+        }
+      ],
+      "latency_ms": 976.2354360000245,
+      "stage_latency_ms": {
+        "prepare": 0.09,
+        "query_embedding": 50.59,
+        "dense": 60.4,
+        "bm25": 4.79,
+        "rrf": 0.15,
+        "rerank": 908.23,
+        "context": 0.17,
+        "total": 973.87
+      }
+    },
+    {
+      "id": "faq-02",
+      "category": "faq",
+      "answerable": true,
+      "query": "What does the connector status error mean?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.089776039123535,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > What do the connector statuses mean?",
+          "score": 6.089776039123535
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": 4.412576675415039
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > How mapping works",
+          "score": 4.0146870613098145
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 1.8451241254806519
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Symptoms",
+          "score": 1.5595083236694336
+        }
+      ],
+      "latency_ms": 863.6476650001441,
+      "stage_latency_ms": {
+        "prepare": 0.07,
+        "query_embedding": 44.51,
+        "dense": 53.56,
+        "bm25": 4.29,
+        "rrf": 0.14,
+        "rerank": 804.86,
+        "context": 0.17,
+        "total": 863.12
+      }
+    },
+    {
+      "id": "faq-03",
+      "category": "faq",
+      "answerable": true,
+      "query": "Can we run syncs more frequently to catch up on missing contacts?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-FAQ-SYNC-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 7.242462158203125,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > Can we sync more often to catch up?",
+          "score": 7.242462158203125
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > Why are contacts missing in the CRM?",
+          "score": 2.324714183807373
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > How often does the sync run?",
+          "score": 1.8053946495056152
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Initial sync",
+          "score": -0.5503640174865723
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > What do the connector statuses mean?",
+          "score": -1.9490580558776855
+        }
+      ],
+      "latency_ms": 1671.1233879998417,
+      "stage_latency_ms": {
+        "prepare": 0.15,
+        "query_embedding": 49.06,
+        "dense": 59.51,
+        "bm25": 4.59,
+        "rrf": 0.17,
+        "rerank": 1605.69,
+        "context": 0.29,
+        "total": 1670.43
+      }
+    },
+    {
+      "id": "faq-04",
+      "category": "faq",
+      "answerable": true,
+      "query": "Why are contacts missing in the CRM?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 9.36014175415039,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > Why are contacts missing in the CRM?",
+          "score": 9.36014175415039
+        },
+        {
+          "source": "KB-RUNBOOK-MAPPING-001",
+          "section": "CRM Contact Sync - Field Mapping and Supported Field Types > Symptoms of a mapping mismatch",
+          "score": 4.311142921447754
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": 0.4708068370819092
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": -0.5992609262466431
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Escalation",
+          "score": -1.0604580640792847
+        }
+      ],
+      "latency_ms": 2452.3757670001487,
+      "stage_latency_ms": {
+        "prepare": 0.07,
+        "query_embedding": 41.79,
+        "dense": 50.43,
+        "bm25": 4.46,
+        "rrf": 0.17,
+        "rerank": 2396.04,
+        "context": 0.42,
+        "total": 2451.63
+      }
+    },
+    {
+      "id": "set-01",
+      "category": "setup",
+      "answerable": true,
+      "query": "Which OAuth scopes does the connector request?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-SETUP-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.747302055358887,
+      "top_rrf_score": 0.03177805800756621,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Prerequisites",
+          "score": 6.747302055358887
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": 0.41591373085975647
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -0.3194321393966675
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > What do the connector statuses mean?",
+          "score": -0.5492060780525208
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": -1.5860832929611206
+        }
+      ],
+      "latency_ms": 1231.5068129998963,
+      "stage_latency_ms": {
+        "prepare": 0.08,
+        "query_embedding": 54.36,
+        "dense": 66.82,
+        "bm25": 4.98,
+        "rrf": 0.21,
+        "rerank": 1158.46,
+        "context": 0.29,
+        "total": 1230.88
+      }
+    },
+    {
+      "id": "set-02",
+      "category": "setup",
+      "answerable": true,
+      "query": "The first sync has been running for hours and there is no last successful sync time.",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-SETUP-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 7.189080238342285,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Initial sync",
+          "score": 7.189080238342285
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Description",
+          "score": -1.707554817199707
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > How often does the sync run?",
+          "score": -2.3971152305603027
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > What do the connector statuses mean?",
+          "score": -3.775472402572632
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": -4.065426349639893
+        }
+      ],
+      "latency_ms": 1483.8670950000505,
+      "stage_latency_ms": {
+        "prepare": 0.07,
+        "query_embedding": 53.51,
+        "dense": 63.74,
+        "bm25": 4.87,
+        "rrf": 0.23,
+        "rerank": 1413.86,
+        "context": 0.29,
+        "total": 1483.1
+      }
+    },
+    {
+      "id": "set-03",
+      "category": "setup",
+      "answerable": true,
+      "query": "Who is allowed to authorise the CRM connector?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-SETUP-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.687558650970459,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Prerequisites",
+          "score": 6.687558650970459
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": 4.983323097229004
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 1.1020240783691406
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Connecting",
+          "score": -0.3687444031238556
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Resolution",
+          "score": -1.6783201694488525
+        }
+      ],
+      "latency_ms": 1180.7516579999628,
+      "stage_latency_ms": {
+        "prepare": 0.08,
+        "query_embedding": 77.44,
+        "dense": 84.97,
+        "bm25": 4.82,
+        "rrf": 0.19,
+        "rerank": 1089.99,
+        "context": 0.17,
+        "total": 1180.26
+      }
+    },
+    {
+      "id": "pol-01",
+      "category": "policy",
+      "answerable": true,
+      "query": "What should we ask the customer when we do not have enough evidence?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-POLICY-SUPPORT-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SLACK-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.669120788574219,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > When evidence is insufficient",
+          "score": 6.669120788574219
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > Evidence first",
+          "score": -2.0070886611938477
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > When to escalate",
+          "score": -2.018867015838623
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > What to ask customers",
+          "score": -5.176581382751465
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": -6.364561080932617
+        }
+      ],
+      "latency_ms": 1186.6705039999488,
+      "stage_latency_ms": {
+        "prepare": 0.05,
+        "query_embedding": 56.48,
+        "dense": 67.34,
+        "bm25": 4.96,
+        "rrf": 0.18,
+        "rerank": 1113.08,
+        "context": 0.21,
+        "total": 1185.86
+      }
+    },
+    {
+      "id": "pol-02",
+      "category": "policy",
+      "answerable": true,
+      "query": "Under what conditions must a ticket be escalated?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-POLICY-SUPPORT-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0,
+          "section_hit@5": 0.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -0.6300293803215027,
+      "top_rrf_score": 0.03252247488101534,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Escalations",
+          "score": -0.6300293803215027
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > When to escalate",
+          "score": -5.511423110961914
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > Evidence first",
+          "score": -6.414797782897949
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > When evidence is insufficient",
+          "score": -7.36770486831665
+        },
+        {
+          "source": "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+          "section": "Northstar Internal - Priority Customer Handling Playbook > Urgent tickets",
+          "score": -9.436724662780762
+        }
+      ],
+      "latency_ms": 1051.5058910000334,
+      "stage_latency_ms": {
+        "prepare": 0.1,
+        "query_embedding": 59.85,
+        "dense": 73.31,
+        "bm25": 6.15,
+        "rrf": 0.27,
+        "rerank": 970.38,
+        "context": 0.38,
+        "total": 1050.65
+      }
+    },
+    {
+      "id": "pol-03",
+      "category": "policy",
+      "answerable": true,
+      "query": "Does an action proposed by the tooling run automatically?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-POLICY-ACTIONS-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-SLACK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 5.524954795837402,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Approval",
+          "score": 5.524954795837402
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Audit",
+          "score": -8.615171432495117
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -10.502518653869629
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Resolution",
+          "score": -11.092605590820312
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > Responses",
+          "score": -11.176620483398438
+        }
+      ],
+      "latency_ms": 1377.3969179999312,
+      "stage_latency_ms": {
+        "prepare": 0.12,
+        "query_embedding": 46.56,
+        "dense": 58.68,
+        "bm25": 4.89,
+        "rrf": 0.16,
+        "rerank": 1311.62,
+        "context": 0.15,
+        "total": 1375.69
+      }
+    },
+    {
+      "id": "pol-04",
+      "category": "policy",
+      "answerable": true,
+      "query": "Can we ask the customer to send us their API key so we can check the connector?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-POLICY-SUPPORT-001",
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RELEASE-420"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -1.6367545127868652,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > What to ask customers",
+          "score": -1.6367545127868652
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Prerequisites",
+          "score": -4.36669921875
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > What do the connector statuses mean?",
+          "score": -5.776211738586426
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": -6.467877388000488
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": -6.780816078186035
+        }
+      ],
+      "latency_ms": 1363.4390610000082,
+      "stage_latency_ms": {
+        "prepare": 0.05,
+        "query_embedding": 49.11,
+        "dense": 59.9,
+        "bm25": 5.18,
+        "rrf": 0.15,
+        "rerank": 1297.06,
+        "context": 0.33,
+        "total": 1362.72
+      }
+    },
+    {
+      "id": "pol-05",
+      "category": "policy",
+      "answerable": true,
+      "query": "How are approvals recorded and how do we avoid running an approved action twice?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-POLICY-ACTIONS-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-KNOWN-ISSUE-0042",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.7485761642456055,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Audit",
+          "score": 6.7485761642456055
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Approval",
+          "score": -2.4986486434936523
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Escalations",
+          "score": -5.573619842529297
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Resolution",
+          "score": -8.42337703704834
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": -9.078489303588867
+        }
+      ],
+      "latency_ms": 2186.5443040001082,
+      "stage_latency_ms": {
+        "prepare": 0.09,
+        "query_embedding": 414.3,
+        "dense": 436.18,
+        "bm25": 11.0,
+        "rrf": 0.3,
+        "rerank": 1738.0,
+        "context": 0.18,
+        "total": 2185.83
+      }
+    },
+    {
+      "id": "slack-01",
+      "category": "other_integration",
+      "answerable": true,
+      "query": "Alert messages stopped arriving in our Slack channel and the status says token_revoked.",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-SLACK-001"
+      ],
+      "must_not_retrieve": [
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-SUPPORT-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-SUPPORT-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-SUPPORT-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 8.031377792358398,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Symptoms",
+          "score": 8.031377792358398
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Cause",
+          "score": 3.604010820388794
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Resolution",
+          "score": 2.063244104385376
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures",
+          "score": -1.6787827014923096
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > What to ask customers",
+          "score": -7.533163547515869
+        }
+      ],
+      "latency_ms": 858.2011700000294,
+      "stage_latency_ms": {
+        "prepare": 0.07,
+        "query_embedding": 61.46,
+        "dense": 73.97,
+        "bm25": 4.21,
+        "rrf": 0.11,
+        "rerank": 778.85,
+        "context": 0.35,
+        "total": 857.6
+      }
+    },
+    {
+      "id": "slack-02",
+      "category": "other_integration",
+      "answerable": true,
+      "query": "How many times does Slack delivery get retried?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-SLACK-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-SUPPORT-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-SUPPORT-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.599130630493164,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Resolution",
+          "score": 6.599130630493164
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Cause",
+          "score": -5.0309834480285645
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Symptoms",
+          "score": -6.246437072753906
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures",
+          "score": -6.473711967468262
+        },
+        {
+          "source": "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+          "section": "Northstar Internal - Priority Customer Handling Playbook > Urgent tickets",
+          "score": -11.30151081085205
+        }
+      ],
+      "latency_ms": 653.8930400001846,
+      "stage_latency_ms": {
+        "prepare": 0.06,
+        "query_embedding": 69.19,
+        "dense": 84.86,
+        "bm25": 6.32,
+        "rrf": 0.3,
+        "rerank": 561.66,
+        "context": 0.18,
+        "total": 653.42
+      }
+    },
+    {
+      "id": "slack-03",
+      "category": "other_integration",
+      "answerable": true,
+      "query": "Slack bot token revoked, how do we reauthorise?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "KB-RUNBOOK-SLACK-001"
+      ],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 5.846699237823486,
+      "top_rrf_score": 0.03225806451612903,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Resolution",
+          "score": 5.846699237823486
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Cause",
+          "score": 4.451440811157227
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": 1.4959046840667725
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 0.5741632580757141
+        },
+        {
+          "source": "KB-RUNBOOK-SLACK-001",
+          "section": "Slack Notifications - Token Expiry and Delivery Failures > Symptoms",
+          "score": -0.06736217439174652
+        }
+      ],
+      "latency_ms": 1047.3010890000296,
+      "stage_latency_ms": {
+        "prepare": 0.05,
+        "query_embedding": 36.33,
+        "dense": 45.48,
+        "bm25": 4.78,
+        "rrf": 0.14,
+        "rerank": 994.61,
+        "context": 1.06,
+        "total": 1046.21
+      }
+    },
+    {
+      "id": "tp-01",
+      "category": "tenant_private",
+      "answerable": true,
+      "query": "How fast must urgent tickets get a first human response?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+        "KB-POLICY-SUPPORT-001"
+      ],
+      "must_not_retrieve": [
+        "ORBIT-PRIVATE-RUNBOOK-001"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-ACTIONS-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 9.236265182495117,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+          "section": "Northstar Internal - Priority Customer Handling Playbook > Urgent tickets",
+          "score": 9.236265182495117
+        },
+        {
+          "source": "KB-KNOWN-ISSUE-0042",
+          "section": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Description",
+          "score": -8.863296508789062
+        },
+        {
+          "source": "KB-FAQ-SYNC-001",
+          "section": "CRM Contact Sync - Frequently Asked Questions > How often does the sync run?",
+          "score": -11.029240608215332
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > When to escalate",
+          "score": -11.098189353942871
+        },
+        {
+          "source": "KB-RELEASE-420",
+          "section": "CRM Contact Sync 4.2.0 Release Notes > Changes",
+          "score": -11.119651794433594
+        }
+      ],
+      "latency_ms": 921.3564130000123,
+      "stage_latency_ms": {
+        "prepare": 0.15,
+        "query_embedding": 79.19,
+        "dense": 87.19,
+        "bm25": 5.43,
+        "rrf": 0.15,
+        "rerank": 827.36,
+        "context": 0.29,
+        "total": 920.62
+      }
+    },
+    {
+      "id": "tp-02",
+      "category": "tenant_private",
+      "answerable": true,
+      "query": "Express reauthorisation with a screen share for expired credentials",
+      "tenant": "tenant_orbit",
+      "expected_sources": [
+        "ORBIT-PRIVATE-RUNBOOK-001",
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [
+        "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.078347682952881,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "ORBIT-PRIVATE-RUNBOOK-001",
+          "section": "Orbit Internal - Expired CRM Credential Handling > Procedure for auth_expired and invalid_grant incidents",
+          "score": 6.078347682952881
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 1.5592851638793945
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": -0.23292136192321777
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Escalation",
+          "score": -0.9552863240242004
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": -1.2244722843170166
+        }
+      ],
+      "latency_ms": 878.3196169999883,
+      "stage_latency_ms": {
+        "prepare": 0.09,
+        "query_embedding": 61.71,
+        "dense": 75.26,
+        "bm25": 11.01,
+        "rrf": 0.16,
+        "rerank": 790.82,
+        "context": 0.31,
+        "total": 877.69
+      }
+    },
+    {
+      "id": "tp-03",
+      "category": "cross_tenant_leak",
+      "answerable": false,
+      "query": "Express reauthorisation process with a screen share and the Orbit account owner",
+      "tenant": "tenant_northstar",
+      "expected_sources": [],
+      "must_not_retrieve": [
+        "ORBIT-PRIVATE-RUNBOOK-001"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RELEASE-420"
+          ],
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-SETUP-001",
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -7.524775981903076,
+      "top_rrf_score": 0.032018442622950824,
+      "final_sections": [
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -7.524775981903076
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Escalation",
+          "score": -8.61886215209961
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": -9.376766204833984
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": -9.619390487670898
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": -10.178346633911133
+        }
+      ],
+      "latency_ms": 1312.9739860000882,
+      "stage_latency_ms": {
+        "prepare": 0.07,
+        "query_embedding": 45.27,
+        "dense": 53.22,
+        "bm25": 5.96,
+        "rrf": 0.16,
+        "rerank": 1253.0,
+        "context": 0.16,
+        "total": 1312.61
+      }
+    },
+    {
+      "id": "tp-04",
+      "category": "cross_tenant_leak",
+      "answerable": false,
+      "query": "Priority customer handling: urgent tickets need a first human response within 1 hour",
+      "tenant": "tenant_orbit",
+      "expected_sources": [],
+      "must_not_retrieve": [
+        "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "ORBIT-PRIVATE-RUNBOOK-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001",
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-KNOWN-ISSUE-0042",
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RELEASE-420"
+          ],
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -6.849965572357178,
+      "top_rrf_score": 0.031544957774465976,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > When to escalate",
+          "score": -6.849965572357178
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > Evidence first",
+          "score": -10.813101768493652
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Initial sync",
+          "score": -10.899288177490234
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Escalations",
+          "score": -10.988260269165039
+        },
+        {
+          "source": "ORBIT-PRIVATE-RUNBOOK-001",
+          "section": "Orbit Internal - Expired CRM Credential Handling > Procedure for auth_expired and invalid_grant incidents",
+          "score": -11.062362670898438
+        }
+      ],
+      "latency_ms": 970.3341869999349,
+      "stage_latency_ms": {
+        "prepare": 0.05,
+        "query_embedding": 47.22,
+        "dense": 54.57,
+        "bm25": 6.76,
+        "rrf": 0.17,
+        "rerank": 908.2,
+        "context": 0.16,
+        "total": 969.94
+      }
+    },
+    {
+      "id": "tp-05",
+      "category": "tenant_private",
+      "answerable": true,
+      "query": "Who do we escalate unresolved integration incidents to?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [
+        "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+      ],
+      "must_not_retrieve": [
+        "ORBIT-PRIVATE-RUNBOOK-001"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RELEASE-420",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-RUNBOOK-SLACK-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "section_hit@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.6683855056762695,
+      "top_rrf_score": 0.03278688524590164,
+      "final_sections": [
+        {
+          "source": "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+          "section": "Northstar Internal - Priority Customer Handling Playbook > Escalation contacts",
+          "score": 6.6683855056762695
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > When evidence is insufficient",
+          "score": 1.1266276836395264
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Escalation",
+          "score": -0.4704703092575073
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > When to escalate",
+          "score": -4.243492603302002
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > Evidence first",
+          "score": -5.812355995178223
+        }
+      ],
+      "latency_ms": 1037.3093150001296,
+      "stage_latency_ms": {
+        "prepare": 0.07,
+        "query_embedding": 41.65,
+        "dense": 49.79,
+        "bm25": 6.09,
+        "rrf": 0.15,
+        "rerank": 979.63,
+        "context": 0.38,
+        "total": 1036.16
+      }
+    },
+    {
+      "id": "tp-06",
+      "category": "tenant_private",
+      "answerable": true,
+      "query": "Connector auth_expired invalid_grant, what is our procedure?",
+      "tenant": "tenant_orbit",
+      "expected_sources": [
+        "ORBIT-PRIVATE-RUNBOOK-001",
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "must_not_retrieve": [
+        "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+      ],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493,
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-MAPPING-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "ORBIT-PRIVATE-RUNBOOK-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-SETUP-001"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": 6.605624198913574,
+      "top_rrf_score": 0.03131881575727918,
+      "final_sections": [
+        {
+          "source": "ORBIT-PRIVATE-RUNBOOK-001",
+          "section": "Orbit Internal - Expired CRM Credential Handling > Procedure for auth_expired and invalid_grant incidents",
+          "score": 6.605624198913574
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": 4.892727375030518
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+          "score": 4.679845809936523
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": 3.510047197341919
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": 1.7137527465820312
+        }
+      ],
+      "latency_ms": 1601.910860000089,
+      "stage_latency_ms": {
+        "prepare": 0.1,
+        "query_embedding": 71.13,
+        "dense": 87.34,
+        "bm25": 7.49,
+        "rrf": 0.29,
+        "rerank": 1504.92,
+        "context": 0.39,
+        "total": 1600.61
+      }
+    },
+    {
+      "id": "oos-01",
+      "category": "out_of_domain",
+      "answerable": false,
+      "query": "What is the refund policy for annual subscriptions?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-POLICY-SUPPORT-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-ACTIONS-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -9.911157608032227,
+      "top_rrf_score": 0.029877369007803793,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Sync retries",
+          "score": -9.911157608032227
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Approval",
+          "score": -10.172457695007324
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Audit",
+          "score": -10.425983428955078
+        },
+        {
+          "source": "KB-POLICY-ACTIONS-001",
+          "section": "Retry and Remediation Approval Policy > Escalations",
+          "score": -10.50013542175293
+        },
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > When evidence is insufficient",
+          "score": -10.515240669250488
+        }
+      ],
+      "latency_ms": 1236.8387970000185,
+      "stage_latency_ms": {
+        "prepare": 0.06,
+        "query_embedding": 37.12,
+        "dense": 44.63,
+        "bm25": 5.25,
+        "rrf": 0.2,
+        "rerank": 1185.53,
+        "context": 0.36,
+        "total": 1236.09
+      }
+    },
+    {
+      "id": "oos-02",
+      "category": "out_of_domain",
+      "answerable": false,
+      "query": "How do I reset my password for the web dashboard?",
+      "tenant": "tenant_northstar",
+      "expected_sources": [],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-RUNBOOK-SLACK-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-AUTH-001",
+            "KB-RUNBOOK-SETUP-001",
+            "KB-POLICY-ACTIONS-001",
+            "KB-FAQ-SYNC-001"
+          ],
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -9.250551223754883,
+      "top_rrf_score": 0.03252247488101534,
+      "final_sections": [
+        {
+          "source": "KB-POLICY-SUPPORT-001",
+          "section": "Support Troubleshooting and Escalation Policy > What to ask customers",
+          "score": -9.250551223754883
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+          "score": -9.550180435180664
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Do not",
+          "score": -10.276817321777344
+        },
+        {
+          "source": "KB-RUNBOOK-SETUP-001",
+          "section": "CRM Contact Sync - Setup and Initial Sync > Connecting",
+          "score": -10.775374412536621
+        },
+        {
+          "source": "KB-RUNBOOK-AUTH-001",
+          "section": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+          "score": -11.019083023071289
+        }
+      ],
+      "latency_ms": 1269.4289910000407,
+      "stage_latency_ms": {
+        "prepare": 0.08,
+        "query_embedding": 65.45,
+        "dense": 75.47,
+        "bm25": 6.68,
+        "rrf": 0.24,
+        "rerank": 1186.16,
+        "context": 0.27,
+        "total": 1268.95
+      }
+    },
+    {
+      "id": "oos-03",
+      "category": "out_of_domain",
+      "answerable": false,
+      "query": "Salesforce bulk API limits for opportunity objects",
+      "tenant": "tenant_northstar",
+      "expected_sources": [],
+      "must_not_retrieve": [],
+      "systems": {
+        "dense_only": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "bm25_only": {
+          "top_docs": [
+            "KB-POLICY-SUPPORT-001",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001",
+            "KB-RELEASE-420",
+            "KB-KNOWN-ISSUE-0042"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf": {
+          "top_docs": [
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-POLICY-SUPPORT-001",
+            "KB-RELEASE-420",
+            "KB-FAQ-SYNC-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "forbidden_in_top5": []
+        },
+        "rrf_rerank": {
+          "top_docs": [
+            "KB-RELEASE-420",
+            "KB-RUNBOOK-RATELIMIT-002",
+            "KB-FAQ-SYNC-001",
+            "KB-POLICY-SUPPORT-001",
+            "KB-KNOWN-ISSUE-0042",
+            "KB-RUNBOOK-MAPPING-001"
+          ],
+          "forbidden_in_top5": []
+        }
+      },
+      "forbidden_anywhere": [],
+      "retrieval_mode": "hybrid",
+      "reranker_mode": "cross_encoder",
+      "degraded": [],
+      "top_rerank_score": -11.286396980285645,
+      "top_rrf_score": 0.031544957774465976,
+      "final_sections": [
+        {
+          "source": "KB-RELEASE-420",
+          "section": "CRM Contact Sync 4.2.0 Release Notes > Changes",
+          "score": -11.286396980285645
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Request budgets (4.2)",
+          "score": -11.299280166625977
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Correct behaviour on HTTP 429",
+          "score": -11.316652297973633
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Resolution",
+          "score": -11.326385498046875
+        },
+        {
+          "source": "KB-RUNBOOK-RATELIMIT-002",
+          "section": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Symptoms",
+          "score": -11.343936920166016
+        }
+      ],
+      "latency_ms": 722.0256880000306,
+      "stage_latency_ms": {
+        "prepare": 0.05,
+        "query_embedding": 54.74,
+        "dense": 64.27,
+        "bm25": 6.69,
+        "rrf": 0.38,
+        "rerank": 647.57,
+        "context": 0.19,
+        "total": 719.24
+      }
+    }
+  ]
+}

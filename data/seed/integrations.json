@@ -1,0 +1,27 @@
+[
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1001", "integration_key": "crm_sync", "display_name": "CRM Contact Sync",
+    "status": "auth_expired", "last_success_at": "2026-11-16T08:20:00Z", "last_attempt_at": "2026-11-17T10:05:00Z",
+    "config_summary": {"crm_vendor": "SampleCRM", "auth_method": "oauth2", "sync_direction": "bidirectional", "sync_interval_minutes": 15, "batch_size": 200}
+  },
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1002", "integration_key": "crm_sync", "display_name": "CRM Contact Sync",
+    "status": "rate_limited", "last_success_at": "2026-11-17T06:10:00Z", "last_attempt_at": "2026-11-17T13:20:00Z",
+    "config_summary": {"crm_vendor": "SampleCRM", "auth_method": "oauth2", "sync_direction": "bidirectional", "sync_interval_minutes": 15, "batch_size": 200}
+  },
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1003", "integration_key": "crm_sync", "display_name": "CRM Contact Sync",
+    "status": "error", "last_success_at": "2026-11-16T09:00:00Z", "last_attempt_at": "2026-11-17T13:00:00Z",
+    "config_summary": {"crm_vendor": "SampleCRM", "auth_method": "oauth2", "sync_direction": "one_way_to_crm", "sync_interval_minutes": 60, "batch_size": 500}
+  },
+  {
+    "tenant": "tenant_orbit", "customer": "CUST-2001", "integration_key": "crm_sync", "display_name": "CRM Contact Sync",
+    "status": "auth_expired", "last_success_at": "2026-11-15T17:00:00Z", "last_attempt_at": "2026-11-17T08:30:00Z",
+    "config_summary": {"crm_vendor": "SampleCRM", "auth_method": "oauth2", "sync_direction": "bidirectional", "sync_interval_minutes": 15, "batch_size": 200}
+  },
+  {
+    "tenant": "tenant_orbit", "customer": "CUST-2002", "integration_key": "crm_sync", "display_name": "CRM Contact Sync",
+    "status": "connected", "last_success_at": "2026-11-17T13:45:00Z", "last_attempt_at": "2026-11-17T13:45:00Z",
+    "config_summary": {"crm_vendor": "SampleCRM", "auth_method": "oauth2", "sync_direction": "bidirectional", "sync_interval_minutes": 15, "batch_size": 200}
+  }
+]

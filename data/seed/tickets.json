@@ -1,0 +1,56 @@
+[
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1001", "ticket_ref": "NS-1001",
+    "subject": "CRM contact sync stopped - blocking our sales team",
+    "message": "Our CRM contact sync stopped yesterday. We tried reconnecting the integration, but it still does not sync. This is blocking our sales team.",
+    "integration_key": "crm_sync", "priority": "urgent", "status": "open", "created_at": "2026-11-17T11:30:00Z"
+  },
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1002", "ticket_ref": "NS-1002",
+    "subject": "Contacts arriving hours late, sync keeps retrying",
+    "message": "Since this morning new contacts are arriving in our CRM hours late and sometimes not at all. The sync dashboard shows it retrying over and over. We haven't changed anything on our side.",
+    "integration_key": "crm_sync", "priority": "high", "status": "open", "created_at": "2026-11-17T13:40:00Z"
+  },
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1003", "ticket_ref": "NS-1003",
+    "subject": "Some contacts missing from CRM after mapping change",
+    "message": "Some of our contacts have not shown up in the CRM since we edited a field mapping on Monday, and the sync page now shows an error status. Can you help us find out why?",
+    "integration_key": "crm_sync", "priority": "normal", "status": "open", "created_at": "2026-11-17T13:15:00Z"
+  },
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1004", "ticket_ref": "NS-1004",
+    "subject": "Contact data looks off",
+    "message": "Something seems off with our contact data after the last update. Can you check what is going on?",
+    "integration_key": null, "priority": "normal", "status": "open", "created_at": "2026-11-17T12:05:00Z"
+  },
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1001", "ticket_ref": "NS-0911",
+    "subject": "OAuth consent screen asks for admin approval",
+    "message": "When we connected the CRM the consent screen said administrator approval was required. We got our CRM admin to approve it and the connection worked.",
+    "integration_key": "crm_sync", "priority": "normal", "status": "resolved", "created_at": "2026-09-02T09:30:00Z"
+  },
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1002", "ticket_ref": "NS-0955",
+    "subject": "Rate limit warnings during nightly bulk import",
+    "message": "We see occasional 'rate limited' warnings during our nightly bulk import. Resolved after the import batch size was reduced.",
+    "integration_key": "crm_sync", "priority": "normal", "status": "resolved", "created_at": "2026-10-21T07:45:00Z"
+  },
+  {
+    "tenant": "tenant_northstar", "customer": "CUST-1003", "ticket_ref": "NS-0978",
+    "subject": "How do we map custom fields?",
+    "message": "We would like to map our custom 'account_tier' and 'renewal_date' fields to the CRM. Where do we configure that?",
+    "integration_key": "crm_sync", "priority": "low", "status": "resolved", "created_at": "2026-10-30T15:10:00Z"
+  },
+  {
+    "tenant": "tenant_orbit", "customer": "CUST-2001", "ticket_ref": "OR-2001",
+    "subject": "CRM sync failing since Sunday",
+    "message": "Contact sync has been failing since Sunday evening and our reps cannot see updated leads.",
+    "integration_key": "crm_sync", "priority": "high", "status": "open", "created_at": "2026-11-17T09:00:00Z"
+  },
+  {
+    "tenant": "tenant_orbit", "customer": "CUST-2002", "ticket_ref": "OR-2002",
+    "subject": "How often does the contact sync run?",
+    "message": "Quick question: how frequently does the CRM contact sync run for our account?",
+    "integration_key": "crm_sync", "priority": "low", "status": "open", "created_at": "2026-11-17T10:20:00Z"
+  }
+]

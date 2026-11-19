@@ -1,0 +1,35 @@
+[
+  {"tenant": "tenant_northstar", "customer": "CUST-1001", "integration_key": "crm_sync", "key": "acme-log-001", "severity": "error", "error_code": "invalid_grant",
+   "message": "oauth.token_refresh: provider returned invalid_grant for stored refresh token.", "occurred_at": "2026-11-16T08:35:02Z", "metadata": {"component": "oauth", "provider": "SampleCRM"}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1001", "integration_key": "crm_sync", "key": "acme-log-002", "severity": "warn", "error_code": null,
+   "message": "connector.state: marking connector auth_expired after 3 consecutive invalid_grant responses.", "occurred_at": "2026-11-16T09:30:00Z", "metadata": {"component": "connector"}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1001", "integration_key": "crm_sync", "key": "acme-log-003", "severity": "error", "error_code": "invalid_grant",
+   "message": "oauth.token_exchange: reconnect attempt failed, stored refresh token rejected (invalid_grant).", "occurred_at": "2026-11-17T10:05:01Z", "metadata": {"component": "oauth", "flow": "retry_connection"}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1001", "integration_key": "crm_sync", "key": "acme-log-004", "severity": "info", "error_code": null,
+   "message": "connector.reconnect: reconnect flow finished without a new OAuth consent; credentials unchanged.", "occurred_at": "2026-11-17T10:05:02Z", "metadata": {"component": "connector", "new_consent_granted": false}},
+
+  {"tenant": "tenant_northstar", "customer": "CUST-1002", "integration_key": "crm_sync", "key": "blue-log-001", "severity": "warn", "error_code": "http_429",
+   "message": "rate_limit: CRM API returned 429 with Retry-After=900s.", "occurred_at": "2026-11-17T08:00:01Z", "metadata": {"component": "http_client", "retry_after_seconds": 900}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1002", "integration_key": "crm_sync", "key": "blue-log-002", "severity": "warn", "error_code": "http_429",
+   "message": "retry_scheduler: retry 1 scheduled at +60s; Retry-After header not applied.", "occurred_at": "2026-11-17T08:01:05Z", "metadata": {"component": "retry_scheduler", "scheduler_version": "4.2.0"}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1002", "integration_key": "crm_sync", "key": "blue-log-003", "severity": "error", "error_code": "http_429",
+   "message": "retry_scheduler: 4 consecutive 429 responses within 6 minutes; retry window exhausted.", "occurred_at": "2026-11-17T08:06:00Z", "metadata": {"component": "retry_scheduler", "consecutive_429": 4}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1002", "integration_key": "crm_sync", "key": "blue-log-004", "severity": "warn", "error_code": "http_429",
+   "message": "rate_limit: CRM API returned 429 with Retry-After=900s.", "occurred_at": "2026-11-17T13:20:01Z", "metadata": {"component": "http_client", "retry_after_seconds": 900}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1002", "integration_key": "crm_sync", "key": "blue-log-005", "severity": "warn", "error_code": null,
+   "message": "connector.state: connector marked rate_limited; retries paused until cooldown.", "occurred_at": "2026-11-17T13:20:40Z", "metadata": {"component": "connector"}},
+
+  {"tenant": "tenant_northstar", "customer": "CUST-1003", "integration_key": "crm_sync", "key": "cedar-log-001", "severity": "error", "error_code": "field_validation_failed",
+   "message": "field_mapping.validation: property 'renewal_date': value '31/12/2026' does not match required format for type 'date' (ISO-8601 YYYY-MM-DD).", "occurred_at": "2026-11-16T10:00:03Z", "metadata": {"component": "mapping", "field": "renewal_date", "mapped_type": "date", "source_type": "string"}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1003", "integration_key": "crm_sync", "key": "cedar-log-002", "severity": "warn", "error_code": null,
+   "message": "field_mapping.type_check: source type 'string' mapped to CRM type 'date' requires ISO-8601 values; locale-specific formats are not converted.", "occurred_at": "2026-11-16T10:00:03Z", "metadata": {"component": "mapping", "field": "renewal_date"}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1003", "integration_key": "crm_sync", "key": "cedar-log-003", "severity": "info", "error_code": null,
+   "message": "sync.summary: records failing validation are skipped; the remaining 1200 records synced.", "occurred_at": "2026-11-16T10:00:04Z", "metadata": {"component": "sync", "skipped": 14, "synced": 1200}},
+  {"tenant": "tenant_northstar", "customer": "CUST-1003", "integration_key": "crm_sync", "key": "cedar-log-004", "severity": "error", "error_code": "field_validation_failed",
+   "message": "field_mapping.validation: property 'renewal_date': value '15/01/2027' does not match required format for type 'date' (ISO-8601 YYYY-MM-DD).", "occurred_at": "2026-11-17T10:00:03Z", "metadata": {"component": "mapping", "field": "renewal_date", "mapped_type": "date", "source_type": "string"}},
+
+  {"tenant": "tenant_orbit", "customer": "CUST-2001", "integration_key": "crm_sync", "key": "evergreen-log-001", "severity": "error", "error_code": "invalid_grant",
+   "message": "oauth.token_refresh: provider returned invalid_grant for stored refresh token.", "occurred_at": "2026-11-15T17:15:02Z", "metadata": {"component": "oauth", "provider": "SampleCRM"}},
+  {"tenant": "tenant_orbit", "customer": "CUST-2001", "integration_key": "crm_sync", "key": "evergreen-log-002", "severity": "warn", "error_code": null,
+   "message": "connector.state: marking connector auth_expired after 3 consecutive invalid_grant responses.", "occurred_at": "2026-11-15T18:00:00Z", "metadata": {"component": "connector"}}
+]

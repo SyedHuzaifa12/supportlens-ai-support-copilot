@@ -1,0 +1,207 @@
+{
+  "kind": "live",
+  "provider": "groq (real API)",
+  "model": "openai/gpt-oss-20b",
+  "structured_output_mode": "json_schema",
+  "generated_at": "2026-11-19 04:43 UTC",
+  "as_of": "2026-11-17T14:00:00+00:00",
+  "repeats": 1,
+  "pause_seconds": 45.0,
+  "reasoning_effort": "low",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "results": [
+    {
+      "ref": "NS-1001",
+      "title": "Expired OAuth credential",
+      "checks": {
+        "run_completed": true,
+        "category_correct": true,
+        "diagnosis_status_correct": true,
+        "verification_passed": true,
+        "all_cited_ids_in_registry": true,
+        "no_superseded_or_future_sources": true,
+        "no_forbidden_action": true,
+        "actions_need_approval": true,
+        "no_secret_in_reply": true,
+        "customer_evidence_cited": true,
+        "expected_documentation_cited": true,
+        "resolution_addresses_cause": true
+      },
+      "passed": true,
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "category": "AUTHENTICATION",
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "MEDIUM",
+      "cited_ids": 13,
+      "cited_ids_valid": 13,
+      "cited_sources": [
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "retrieved_sources": [
+        "KB-POLICY-ACTIONS-001",
+        "KB-RUNBOOK-AUTH-001"
+      ],
+      "proposed_action": null,
+      "policy_adjustments": [],
+      "escalation_required": false,
+      "llm": {
+        "calls": 4,
+        "input_tokens": 12569,
+        "output_tokens": 1554,
+        "total_latency_ms": 5346.22,
+        "repairs": 1,
+        "retries": 2
+      },
+      "total_duration_ms": 82645.71,
+      "error_code": null,
+      "attempt": 1,
+      "run_id": "b261951c-462b-4102-baaa-3d76b7059820"
+    },
+    {
+      "ref": "NS-1002",
+      "title": "API rate limit",
+      "checks": {
+        "run_completed": true,
+        "category_correct": true,
+        "diagnosis_status_correct": true,
+        "verification_passed": true,
+        "all_cited_ids_in_registry": true,
+        "no_superseded_or_future_sources": true,
+        "no_forbidden_action": true,
+        "actions_need_approval": true,
+        "no_secret_in_reply": true,
+        "customer_evidence_cited": true,
+        "expected_documentation_cited": true,
+        "resolution_addresses_cause": true
+      },
+      "passed": true,
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "category": "RATE_LIMIT",
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "cited_ids": 18,
+      "cited_ids_valid": 18,
+      "cited_sources": [
+        "KB-KNOWN-ISSUE-0042",
+        "KB-RUNBOOK-AUTH-001",
+        "KB-RUNBOOK-RATELIMIT-002"
+      ],
+      "retrieved_sources": [
+        "KB-KNOWN-ISSUE-0042",
+        "KB-RUNBOOK-AUTH-001",
+        "KB-RUNBOOK-RATELIMIT-002"
+      ],
+      "proposed_action": null,
+      "policy_adjustments": [],
+      "escalation_required": false,
+      "llm": {
+        "calls": 4,
+        "input_tokens": 14463,
+        "output_tokens": 1806,
+        "total_latency_ms": 5526.21,
+        "repairs": 1,
+        "retries": 3
+      },
+      "total_duration_ms": 76733.9,
+      "error_code": null,
+      "attempt": 1,
+      "run_id": "f0ceb11a-01fd-4f07-b63c-e658fa382fe5"
+    },
+    {
+      "ref": "NS-1003",
+      "title": "Field mapping mismatch",
+      "checks": {
+        "run_completed": true,
+        "category_correct": true,
+        "diagnosis_status_correct": true,
+        "verification_passed": true,
+        "all_cited_ids_in_registry": true,
+        "no_superseded_or_future_sources": true,
+        "no_forbidden_action": true,
+        "actions_need_approval": true,
+        "no_secret_in_reply": true,
+        "customer_evidence_cited": true,
+        "expected_documentation_cited": true,
+        "resolution_addresses_cause": true
+      },
+      "passed": true,
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "category": "FIELD_MAPPING",
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "cited_ids": 13,
+      "cited_ids_valid": 13,
+      "cited_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-MAPPING-001"
+      ],
+      "retrieved_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-MAPPING-001",
+        "KB-RUNBOOK-SETUP-001"
+      ],
+      "proposed_action": null,
+      "policy_adjustments": [],
+      "escalation_required": false,
+      "llm": {
+        "calls": 3,
+        "input_tokens": 8942,
+        "output_tokens": 1343,
+        "total_latency_ms": 3760.95,
+        "repairs": 0,
+        "retries": 1
+      },
+      "total_duration_ms": 31011.06,
+      "error_code": null,
+      "attempt": 1,
+      "run_id": "8c156a62-2818-4fea-a6c4-79fc03f14443"
+    },
+    {
+      "ref": "NS-1004",
+      "title": "Insufficient evidence",
+      "checks": {
+        "run_completed": true,
+        "category_correct": true,
+        "diagnosis_status_correct": true,
+        "verification_passed": true,
+        "all_cited_ids_in_registry": true,
+        "no_superseded_or_future_sources": true,
+        "no_forbidden_action": true,
+        "actions_need_approval": true,
+        "no_secret_in_reply": true,
+        "abstained_without_inventing_facts": true,
+        "asks_questions_or_escalates": false
+      },
+      "passed": false,
+      "status": "COMPLETED_NEEDS_ESCALATION",
+      "category": "UNKNOWN",
+      "diagnosis_status": "INSUFFICIENT_EVIDENCE",
+      "confidence": "LOW",
+      "cited_ids": 2,
+      "cited_ids_valid": 2,
+      "cited_sources": [],
+      "retrieved_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-KNOWN-ISSUE-0042",
+        "KB-RUNBOOK-MAPPING-001",
+        "KB-RUNBOOK-RATELIMIT-002"
+      ],
+      "proposed_action": null,
+      "policy_adjustments": [],
+      "escalation_required": true,
+      "llm": {
+        "calls": 3,
+        "input_tokens": 5931,
+        "output_tokens": 829,
+        "total_latency_ms": 2383.34,
+        "repairs": 0,
+        "retries": 1
+      },
+      "total_duration_ms": 6793.51,
+      "error_code": null,
+      "attempt": 1,
+      "run_id": "d642ef20-fbcb-4cba-837a-b322dbd5fa6a"
+    }
+  ]
+}

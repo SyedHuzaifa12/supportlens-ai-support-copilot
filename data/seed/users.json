@@ -1,0 +1,6 @@
+[
+  {"tenant": "tenant_northstar", "email": "ava.agent@northstar.example", "display_name": "Ava Agent", "role": "support_agent"},
+  {"tenant": "tenant_northstar", "email": "noah.admin@northstar.example", "display_name": "Noah Admin", "role": "support_admin"},
+  {"tenant": "tenant_orbit", "email": "omar.agent@orbit.example", "display_name": "Omar Agent", "role": "support_agent"},
+  {"tenant": "tenant_orbit", "email": "olivia.admin@orbit.example", "display_name": "Olivia Admin", "role": "support_admin"}
+]
