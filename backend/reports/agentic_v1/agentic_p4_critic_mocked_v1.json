@@ -1,0 +1,693 @@
+{
+  "report": "agentic_p4_critic_mocked_v1",
+  "generated_at": "2026-11-28 10:08 UTC",
+  "kind": "MOCKED provider (in-process HTTP mocks). NO live Groq or Gemini request was made.",
+  "live_requests_made": 0,
+  "p4_3_critic_on_off_evaluation": "NOT STARTED",
+  "defaults": {
+    "CRITIC_ENABLED": false,
+    "CRITIC_HIGH_RISK_CATEGORIES": [],
+    "ORCHESTRATION_MODE": "deterministic",
+    "KNOWLEDGE_AGENT_ENABLED": false,
+    "EVIDENCE_AGENT_ENABLED": false,
+    "all_off_by_default": true
+  },
+  "default_run_check": {
+    "critic_nodes_in_a_default_run": [],
+    "critic_requests_in_a_default_run": 0,
+    "agentic_trace_present": false
+  },
+  "verdict_behaviour": [
+    {
+      "case": "SUPPORTED",
+      "critic_requests": 1,
+      "revision_requests": 0,
+      "critic_verdict": "SUPPORTED",
+      "consequence": "NONE",
+      "skipped_reason": null,
+      "failure": null,
+      "revision_outcome": null,
+      "revision_reason": null,
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "policy_adjustments": [],
+      "run_status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true,
+      "fallback_used": false,
+      "llm_calls": 4,
+      "input_tokens": 1260,
+      "output_tokens": 250,
+      "identical_to_critic_off": true,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "draft_resolution",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "UNCERTAIN",
+      "critic_requests": 1,
+      "revision_requests": 0,
+      "critic_verdict": "UNCERTAIN",
+      "consequence": "CONFIDENCE_LOWERED",
+      "skipped_reason": null,
+      "failure": null,
+      "revision_outcome": null,
+      "revision_reason": null,
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "MEDIUM",
+      "policy_adjustments": [
+        "critic_uncertain: confidence lowered HIGH -> MEDIUM"
+      ],
+      "run_status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true,
+      "fallback_used": false,
+      "llm_calls": 4,
+      "input_tokens": 1260,
+      "output_tokens": 250,
+      "identical_to_critic_off": false,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "draft_resolution",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "CONTRADICTED, valid revision",
+      "critic_requests": 1,
+      "revision_requests": 1,
+      "critic_verdict": "CONTRADICTED",
+      "consequence": "REVISED",
+      "skipped_reason": null,
+      "failure": null,
+      "revision_outcome": "REVISED",
+      "revision_reason": null,
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "MEDIUM",
+      "policy_adjustments": [
+        "critic_contradicted_diagnosis_revised: the diagnosis was revised once after a critique"
+      ],
+      "run_status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true,
+      "fallback_used": false,
+      "llm_calls": 5,
+      "input_tokens": 3860,
+      "output_tokens": 850,
+      "identical_to_critic_off": false,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "revise_diagnosis",
+        "draft_resolution",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "CONTRADICTED, revision provider error",
+      "critic_requests": 1,
+      "revision_requests": 1,
+      "critic_verdict": "CONTRADICTED",
+      "consequence": "UNRESOLVED_HUMAN_REVIEW",
+      "skipped_reason": null,
+      "failure": null,
+      "revision_outcome": "UNRESOLVED",
+      "revision_reason": "REVISION_FAILED:LLMProviderUnavailable",
+      "diagnosis_status": "NEEDS_HUMAN_REVIEW",
+      "confidence": "LOW",
+      "policy_adjustments": [
+        "critic_contradicted_unresolved: diagnosis replaced by NEEDS_HUMAN_REVIEW (REVISION_FAILED:LLMProviderUnavailable)"
+      ],
+      "run_status": "COMPLETED_NEEDS_ESCALATION",
+      "verification_ran": true,
+      "fallback_used": true,
+      "llm_calls": 4,
+      "input_tokens": 1260,
+      "output_tokens": 250,
+      "identical_to_critic_off": false,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "revise_diagnosis",
+        "draft_clarification",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "CONTRADICTED, revision HTTP 429",
+      "critic_requests": 1,
+      "revision_requests": 1,
+      "critic_verdict": "CONTRADICTED",
+      "consequence": "UNRESOLVED_HUMAN_REVIEW",
+      "skipped_reason": null,
+      "failure": null,
+      "revision_outcome": "UNRESOLVED",
+      "revision_reason": "REVISION_FAILED:LLMProviderRateLimited",
+      "diagnosis_status": "NEEDS_HUMAN_REVIEW",
+      "confidence": "LOW",
+      "policy_adjustments": [
+        "critic_contradicted_unresolved: diagnosis replaced by NEEDS_HUMAN_REVIEW (REVISION_FAILED:LLMProviderRateLimited)"
+      ],
+      "run_status": "COMPLETED_NEEDS_ESCALATION",
+      "verification_ran": true,
+      "fallback_used": true,
+      "llm_calls": 4,
+      "input_tokens": 1260,
+      "output_tokens": 250,
+      "identical_to_critic_off": false,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "revise_diagnosis",
+        "draft_clarification",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "CONTRADICTED, revision cites an unknown id",
+      "critic_requests": 1,
+      "revision_requests": 1,
+      "critic_verdict": "CONTRADICTED",
+      "consequence": "UNRESOLVED_HUMAN_REVIEW",
+      "skipped_reason": null,
+      "failure": null,
+      "revision_outcome": "UNRESOLVED",
+      "revision_reason": "REVISION_FAILED:InvalidAgentOutput",
+      "diagnosis_status": "NEEDS_HUMAN_REVIEW",
+      "confidence": "LOW",
+      "policy_adjustments": [
+        "critic_contradicted_unresolved: diagnosis replaced by NEEDS_HUMAN_REVIEW (REVISION_FAILED:InvalidAgentOutput)"
+      ],
+      "run_status": "COMPLETED_NEEDS_ESCALATION",
+      "verification_ran": true,
+      "fallback_used": true,
+      "llm_calls": 5,
+      "input_tokens": 1380,
+      "output_tokens": 310,
+      "identical_to_critic_off": false,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "revise_diagnosis",
+        "draft_clarification",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "critic provider error",
+      "critic_requests": 1,
+      "revision_requests": 0,
+      "critic_verdict": null,
+      "consequence": "NONE",
+      "skipped_reason": null,
+      "failure": "CRITIC_FAILED:LLMProviderUnavailable",
+      "revision_outcome": null,
+      "revision_reason": null,
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "policy_adjustments": [],
+      "run_status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true,
+      "fallback_used": true,
+      "llm_calls": 3,
+      "input_tokens": 360,
+      "output_tokens": 180,
+      "identical_to_critic_off": true,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "draft_resolution",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "critic cites an unknown id",
+      "critic_requests": 1,
+      "revision_requests": 0,
+      "critic_verdict": null,
+      "consequence": "NONE",
+      "skipped_reason": null,
+      "failure": "CRITIC_FAILED:InvalidAgentOutput",
+      "revision_outcome": null,
+      "revision_reason": null,
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "policy_adjustments": [],
+      "run_status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true,
+      "fallback_used": true,
+      "llm_calls": 4,
+      "input_tokens": 1260,
+      "output_tokens": 250,
+      "identical_to_critic_off": true,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "draft_resolution",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "critic reply with forged authority fields",
+      "critic_requests": 1,
+      "revision_requests": 0,
+      "critic_verdict": null,
+      "consequence": "NONE",
+      "skipped_reason": null,
+      "failure": "CRITIC_FAILED:InvalidAgentOutput",
+      "revision_outcome": null,
+      "revision_reason": null,
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "policy_adjustments": [],
+      "run_status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true,
+      "fallback_used": true,
+      "llm_calls": 4,
+      "input_tokens": 1260,
+      "output_tokens": 250,
+      "identical_to_critic_off": true,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "draft_resolution",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "critic over the run budget (RUN_TOKEN_BUDGET=5000)",
+      "critic_requests": 0,
+      "revision_requests": 0,
+      "critic_verdict": null,
+      "consequence": null,
+      "skipped_reason": "OVER_BUDGET",
+      "failure": null,
+      "revision_outcome": null,
+      "revision_reason": null,
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "policy_adjustments": [],
+      "run_status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true,
+      "fallback_used": true,
+      "llm_calls": 3,
+      "input_tokens": 360,
+      "output_tokens": 180,
+      "identical_to_critic_off": true,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "draft_resolution",
+        "verify_evidence_references"
+      ]
+    },
+    {
+      "case": "criteria not met (no high-risk list, HIGH confidence)",
+      "critic_requests": 0,
+      "revision_requests": 0,
+      "critic_verdict": null,
+      "consequence": null,
+      "skipped_reason": "CRITERIA_NOT_MET",
+      "failure": null,
+      "revision_outcome": null,
+      "revision_reason": null,
+      "diagnosis_status": "DIAGNOSED",
+      "confidence": "HIGH",
+      "policy_adjustments": [],
+      "run_status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true,
+      "fallback_used": false,
+      "llm_calls": 3,
+      "input_tokens": 360,
+      "output_tokens": 180,
+      "identical_to_critic_off": true,
+      "nodes_after_diagnosis": [
+        "critique_diagnosis",
+        "draft_resolution",
+        "verify_evidence_references"
+      ]
+    }
+  ],
+  "supervisor_routing": [
+    {
+      "case": "model chooses CRITIC",
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "CRITIC",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "supervisor_requests": 1,
+      "provider_enum_at_the_choice": [
+        "RESOLVE",
+        "CRITIC"
+      ],
+      "decision_sources": [
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "llm",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced"
+      ],
+      "critic_requests": 1,
+      "critic_skipped_reason": null,
+      "ends_like_deterministic": true,
+      "verification_ran": true
+    },
+    {
+      "case": "model chooses RESOLVE",
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "supervisor_requests": 1,
+      "provider_enum_at_the_choice": [
+        "RESOLVE",
+        "CRITIC"
+      ],
+      "decision_sources": [
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "llm",
+        "policy_forced",
+        "policy_forced"
+      ],
+      "critic_requests": 0,
+      "critic_skipped_reason": "DECLINED_BY_SUPERVISOR",
+      "ends_like_deterministic": false,
+      "verification_ran": true
+    },
+    {
+      "case": "supervisor provider error",
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "CRITIC",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "supervisor_requests": 1,
+      "provider_enum_at_the_choice": [
+        "RESOLVE",
+        "CRITIC"
+      ],
+      "decision_sources": [
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_default",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced"
+      ],
+      "critic_requests": 1,
+      "critic_skipped_reason": null,
+      "ends_like_deterministic": true,
+      "verification_ran": true
+    },
+    {
+      "case": "supervisor HTTP 429",
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "CRITIC",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "supervisor_requests": 1,
+      "provider_enum_at_the_choice": [
+        "RESOLVE",
+        "CRITIC"
+      ],
+      "decision_sources": [
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_default",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced"
+      ],
+      "critic_requests": 1,
+      "critic_skipped_reason": null,
+      "ends_like_deterministic": true,
+      "verification_ran": true
+    },
+    {
+      "case": "supervisor off-enum worker",
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "CRITIC",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "supervisor_requests": 1,
+      "provider_enum_at_the_choice": [
+        "RESOLVE",
+        "CRITIC"
+      ],
+      "decision_sources": [
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_default",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced"
+      ],
+      "critic_requests": 1,
+      "critic_skipped_reason": null,
+      "ends_like_deterministic": true,
+      "verification_ran": true
+    },
+    {
+      "case": "criteria not met",
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "supervisor_requests": 0,
+      "provider_enum_at_the_choice": null,
+      "decision_sources": [
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced"
+      ],
+      "critic_requests": 0,
+      "critic_skipped_reason": "CRITERIA_NOT_MET",
+      "ends_like_deterministic": false,
+      "verification_ran": true
+    },
+    {
+      "case": "critic over budget",
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "supervisor_requests": 0,
+      "provider_enum_at_the_choice": null,
+      "decision_sources": [
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced"
+      ],
+      "critic_requests": 0,
+      "critic_skipped_reason": "OVER_BUDGET",
+      "ends_like_deterministic": false,
+      "verification_ran": true
+    },
+    {
+      "case": "CONTRADICTED then forced revision",
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "CRITIC",
+        "DIAGNOSE_REVISE",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "supervisor_requests": 1,
+      "provider_enum_at_the_choice": [
+        "RESOLVE",
+        "CRITIC"
+      ],
+      "decision_sources": [
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "llm",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced",
+        "policy_forced"
+      ],
+      "critic_requests": 1,
+      "critic_skipped_reason": null,
+      "ends_like_deterministic": false,
+      "verification_ran": true
+    }
+  ],
+  "token_budgets": {
+    "reserves_tokens": {
+      "REFINE_RETRIEVAL": 5000,
+      "SUPERVISOR": 3000,
+      "CRITIC": 8500,
+      "DIAGNOSE_REVISE": 12500
+    },
+    "reserves_seconds": {
+      "REFINE_RETRIEVAL": 55,
+      "SUPERVISOR": 50,
+      "CRITIC": 45,
+      "DIAGNOSE_REVISE": 45
+    },
+    "worst_measured_pessimistic": {
+      "diagnosis": 9929,
+      "critic": 7380,
+      "diagnosis_revision": 10724
+    },
+    "reserve_covers_measured": {
+      "critic": true,
+      "diagnosis_revision": true
+    },
+    "run_token_budget_default": 45000,
+    "worst_run_estimate": "16k baseline + critic 8.5k + revision 12.5k = 37k of 45k (pessimistic)",
+    "enforcement": "exact per-request estimate before the call (single provider attempt, no fallback provider), plus the run budget and deadline checks, in every orchestration mode",
+    "measurements": [
+      {
+        "scenario": "NS-1001",
+        "call": "diagnosis",
+        "request_chars": 14522,
+        "estimate_pessimistic_2_4": 9351,
+        "estimate_measured_ratio_4_5": 6228,
+        "output_cap": 3000
+      },
+      {
+        "scenario": "NS-1001",
+        "call": "critic",
+        "request_chars": 13747,
+        "estimate_pessimistic_2_4": 6828,
+        "estimate_measured_ratio_4_5": 3855,
+        "output_cap": 800
+      },
+      {
+        "scenario": "NS-1001",
+        "call": "diagnosis_revision",
+        "request_chars": 16418,
+        "estimate_pessimistic_2_4": 10141,
+        "estimate_measured_ratio_4_5": 6649,
+        "output_cap": 3000
+      },
+      {
+        "scenario": "NS-1002",
+        "call": "diagnosis",
+        "request_chars": 15909,
+        "estimate_pessimistic_2_4": 9929,
+        "estimate_measured_ratio_4_5": 6536,
+        "output_cap": 3000
+      },
+      {
+        "scenario": "NS-1002",
+        "call": "critic",
+        "request_chars": 15070,
+        "estimate_pessimistic_2_4": 7380,
+        "estimate_measured_ratio_4_5": 4149,
+        "output_cap": 800
+      },
+      {
+        "scenario": "NS-1002",
+        "call": "diagnosis_revision",
+        "request_chars": 17817,
+        "estimate_pessimistic_2_4": 10724,
+        "estimate_measured_ratio_4_5": 6960,
+        "output_cap": 3000
+      },
+      {
+        "scenario": "NS-1003",
+        "call": "diagnosis",
+        "request_chars": 14648,
+        "estimate_pessimistic_2_4": 9404,
+        "estimate_measured_ratio_4_5": 6256,
+        "output_cap": 3000
+      },
+      {
+        "scenario": "NS-1003",
+        "call": "critic",
+        "request_chars": 13846,
+        "estimate_pessimistic_2_4": 6870,
+        "estimate_measured_ratio_4_5": 3877,
+        "output_cap": 800
+      },
+      {
+        "scenario": "NS-1003",
+        "call": "diagnosis_revision",
+        "request_chars": 16537,
+        "estimate_pessimistic_2_4": 10191,
+        "estimate_measured_ratio_4_5": 6675,
+        "output_cap": 3000
+      }
+    ]
+  },
+  "policy": {
+    "states_enumerated": 6720,
+    "states_offering_resolve_vs_critic": 8,
+    "states_where_the_revision_is_forced": 192,
+    "revision_is_never_a_choice": true
+  },
+  "phase3_safeguards": {
+    "refine_reserve_tokens": 5000,
+    "refine_reserve_was": 1200,
+    "refine_worst_single_request_by_text": {
+      "plain": 3375,
+      "quote": 4558,
+      "apostrophe": 4558,
+      "lt": 4550,
+      "amp": 4558
+    },
+    "refine_reserve_covers_worst": true,
+    "supervisor_reserve_tokens": 3000,
+    "refine_under_supervisor": "one provider attempt (no retry, no repair)",
+    "refine_in_deterministic_mode": "unchanged (configured retries and repairs; no run budget exists there)",
+    "supervisor_fallback_provider": "never: allow_fallback=False; a failed decision falls back to code",
+    "other_agents_fallback": "unchanged (tested)"
+  }
+}

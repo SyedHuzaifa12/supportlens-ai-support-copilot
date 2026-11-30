@@ -1,0 +1,14 @@
+#
+# Supabase JWT verification (extra `auth` in pyproject.toml), installed on top of api.lock + agents.lock.
+#
+# PyJWT is pure Python. Its asymmetric-algorithm support (ES256/RS256 via the `crypto` extra) needs only
+# `cryptography`, which agents.lock already pins with hashes (cryptography==50.0.2), so this lock adds
+# exactly one package. Hashes are the wheel + sdist digests published on PyPI for this release
+# (https://pypi.org/pypi/pyjwt/2.15.1/json); --require-hashes refuses anything else.
+#
+# Kept as its own lock/layer so adding it does not invalidate the cached agents/rag (PyTorch) layers.
+#
+pyjwt==2.15.1 \
+    --hash=sha256:42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193 \
+    --hash=sha256:4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8
+    # via supportlens (pyproject.toml)

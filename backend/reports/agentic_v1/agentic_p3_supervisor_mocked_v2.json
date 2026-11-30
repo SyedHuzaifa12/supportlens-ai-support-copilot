@@ -1,0 +1,676 @@
+{
+  "report": "agentic_p3_supervisor_mocked_v2",
+  "generated_at": "2026-11-28 09:03 UTC",
+  "kind": "MOCKED provider (in-process HTTP mocks). NO live Groq request was made.",
+  "live_requests_made": 0,
+  "limits": {
+    "run_token_budget": 45000,
+    "max_worker_steps": 12,
+    "supervisor_max_decisions": 4,
+    "recursion_limit": 44
+  },
+  "policy": {
+    "states_enumerated": 7872,
+    "states_matching_the_plan_table": 7872,
+    "table_mismatches": 0,
+    "eligible_set_size_histogram": {
+      "1": 3860,
+      "2": 76
+    },
+    "states_with_every_optional_worker_off": 264,
+    "of_which_exactly_one_eligible_worker": 264,
+    "table_rows": [
+      {
+        "state": "nothing",
+        "eligible": [
+          "TRIAGE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "classified",
+        "eligible": [
+          "EVIDENCE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "evidence",
+        "eligible": [
+          "RETRIEVE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "retrieval weak, knowledge on",
+        "eligible": [
+          "DIAGNOSE",
+          "REFINE_RETRIEVAL"
+        ],
+        "real_choice": true
+      },
+      {
+        "state": "retrieval weak, knowledge OFF",
+        "eligible": [
+          "DIAGNOSE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "retrieval fine, knowledge on",
+        "eligible": [
+          "DIAGNOSE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "refined already",
+        "eligible": [
+          "DIAGNOSE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "diagnosis, critic off",
+        "eligible": [
+          "RESOLVE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "diagnosis, critic on and criteria met",
+        "eligible": [
+          "RESOLVE",
+          "CRITIC"
+        ],
+        "real_choice": true
+      },
+      {
+        "state": "diagnosis, critic on, criteria not met",
+        "eligible": [
+          "RESOLVE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "critique CONTRADICTED, revision unused",
+        "eligible": [
+          "DIAGNOSE_REVISE",
+          "RESOLVE"
+        ],
+        "real_choice": true
+      },
+      {
+        "state": "critique UNCERTAIN, revision unused",
+        "eligible": [
+          "DIAGNOSE_REVISE",
+          "RESOLVE"
+        ],
+        "real_choice": true
+      },
+      {
+        "state": "critique SUPPORTED",
+        "eligible": [
+          "RESOLVE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "critique CONTRADICTED, revision used",
+        "eligible": [
+          "RESOLVE"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "resolution, no verification",
+        "eligible": [
+          "VERIFY"
+        ],
+        "real_choice": false
+      },
+      {
+        "state": "verification present",
+        "eligible": [
+          "FINISH"
+        ],
+        "real_choice": false
+      }
+    ]
+  },
+  "gate": {
+    "codes_reached_by_the_enumeration": {
+      "MALFORMED": 4725,
+      "NOT_ELIGIBLE": 4154,
+      "OFF_LIST": 3150,
+      "OVER_BUDGET": 76,
+      "PREMATURE_FINISH": 1114,
+      "REPEAT": 9601
+    },
+    "all_six_reachable": true,
+    "ineligible_proposals_accepted": 0,
+    "exercised_by_tests": {
+      "MALFORMED": [
+        "test_malformed",
+        "node: proposal(None)/proposal(7)",
+        "workflow: invalid reply"
+      ],
+      "OFF_LIST": [
+        "test_off_list",
+        "node: FINALIZE/tenant_orbit"
+      ],
+      "NOT_ELIGIBLE": [
+        "test_not_eligible",
+        "node: VERIFY/RESOLVE/CRITIC"
+      ],
+      "REPEAT": [
+        "test_repeat",
+        "node: TRIAGE/EVIDENCE"
+      ],
+      "OVER_BUDGET": [
+        "test_over_budget (gate level; unreachable via the node by construction)"
+      ],
+      "PREMATURE_FINISH": [
+        "test_premature_finish",
+        "node: FINISH"
+      ]
+    }
+  },
+  "termination": [
+    {
+      "knowledge_enabled": false,
+      "critic_policy_enabled": false,
+      "budget": "plan",
+      "complete_runs_explored": 4,
+      "max_dispatches": 6,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": false,
+      "critic_policy_enabled": false,
+      "budget": "5k-tokens",
+      "complete_runs_explored": 4,
+      "max_dispatches": 6,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": false,
+      "critic_policy_enabled": false,
+      "budget": "8-steps",
+      "complete_runs_explored": 4,
+      "max_dispatches": 6,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": false,
+      "critic_policy_enabled": true,
+      "budget": "plan",
+      "complete_runs_explored": 14,
+      "max_dispatches": 8,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": false,
+      "critic_policy_enabled": true,
+      "budget": "5k-tokens",
+      "complete_runs_explored": 4,
+      "max_dispatches": 6,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": false,
+      "critic_policy_enabled": true,
+      "budget": "8-steps",
+      "complete_runs_explored": 14,
+      "max_dispatches": 8,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": true,
+      "critic_policy_enabled": false,
+      "budget": "plan",
+      "complete_runs_explored": 8,
+      "max_dispatches": 7,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": true,
+      "critic_policy_enabled": false,
+      "budget": "5k-tokens",
+      "complete_runs_explored": 4,
+      "max_dispatches": 6,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": true,
+      "critic_policy_enabled": false,
+      "budget": "8-steps",
+      "complete_runs_explored": 8,
+      "max_dispatches": 7,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": true,
+      "critic_policy_enabled": true,
+      "budget": "plan",
+      "complete_runs_explored": 28,
+      "max_dispatches": 9,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": true,
+      "critic_policy_enabled": true,
+      "budget": "5k-tokens",
+      "complete_runs_explored": 4,
+      "max_dispatches": 6,
+      "bound": 10
+    },
+    {
+      "knowledge_enabled": true,
+      "critic_policy_enabled": true,
+      "budget": "8-steps",
+      "complete_runs_explored": 28,
+      "max_dispatches": 9,
+      "bound": 10
+    }
+  ],
+  "seeded_scenarios_default_flags": [
+    {
+      "scenario": "NS-1001",
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "diagnosis": "DIAGNOSED",
+      "identical_to_deterministic": true,
+      "deterministic_provider_calls": 3,
+      "supervisor_provider_calls": 3,
+      "supervisor_routing_calls": 0,
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "all_steps_policy_forced": true,
+      "verification_ran": true,
+      "fallback_used": false,
+      "orchestration_key": "supervisor|ev0|kn0|cr0|v1"
+    },
+    {
+      "scenario": "NS-1002",
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "diagnosis": "DIAGNOSED",
+      "identical_to_deterministic": true,
+      "deterministic_provider_calls": 3,
+      "supervisor_provider_calls": 3,
+      "supervisor_routing_calls": 0,
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "all_steps_policy_forced": true,
+      "verification_ran": true,
+      "fallback_used": false,
+      "orchestration_key": "supervisor|ev0|kn0|cr0|v1"
+    },
+    {
+      "scenario": "NS-1003",
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "diagnosis": "DIAGNOSED",
+      "identical_to_deterministic": true,
+      "deterministic_provider_calls": 3,
+      "supervisor_provider_calls": 3,
+      "supervisor_routing_calls": 0,
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "all_steps_policy_forced": true,
+      "verification_ran": true,
+      "fallback_used": false,
+      "orchestration_key": "supervisor|ev0|kn0|cr0|v1"
+    },
+    {
+      "scenario": "NS-1004",
+      "status": "COMPLETED_NEEDS_ESCALATION",
+      "diagnosis": "INSUFFICIENT_EVIDENCE",
+      "identical_to_deterministic": true,
+      "deterministic_provider_calls": 3,
+      "supervisor_provider_calls": 3,
+      "supervisor_routing_calls": 0,
+      "path": [
+        "TRIAGE",
+        "EVIDENCE",
+        "RETRIEVE",
+        "DIAGNOSE",
+        "RESOLVE",
+        "VERIFY",
+        "FINISH"
+      ],
+      "all_steps_policy_forced": true,
+      "verification_ran": true,
+      "fallback_used": false,
+      "orchestration_key": "supervisor|ev0|kn0|cr0|v1"
+    }
+  ],
+  "genuine_choice_points": [
+    {
+      "case": "model chooses REFINE_RETRIEVAL",
+      "choice_eligible": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "provider_schema_enum": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "supervisor_provider_requests": 1,
+      "accepted": "REFINE_RETRIEVAL",
+      "decision_source": "llm",
+      "rejection_code": null,
+      "decision_reason_code": "RETRIEVAL_WEAK",
+      "knowledge_retry_performed": true,
+      "ends_like_deterministic_mode": true,
+      "knowledge_assessment_persisted": {
+        "weak": true,
+        "criteria": [
+          "W1_NO_RESULTS"
+        ],
+        "attempt1_reason_codes": [
+          "W1_NO_RESULTS"
+        ]
+      },
+      "fallback_events": [],
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true
+    },
+    {
+      "case": "model chooses DIAGNOSE",
+      "choice_eligible": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "provider_schema_enum": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "supervisor_provider_requests": 1,
+      "accepted": "DIAGNOSE",
+      "decision_source": "llm",
+      "rejection_code": null,
+      "decision_reason_code": "RETRIEVAL_SUFFICIENT",
+      "knowledge_retry_performed": false,
+      "ends_like_deterministic_mode": false,
+      "knowledge_assessment_persisted": {
+        "weak": true,
+        "criteria": [
+          "W1_NO_RESULTS"
+        ],
+        "attempt1_reason_codes": [
+          "W1_NO_RESULTS",
+          "REFINE_DECLINED_BY_SUPERVISOR"
+        ]
+      },
+      "fallback_events": [],
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true
+    },
+    {
+      "case": "provider error",
+      "choice_eligible": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "provider_schema_enum": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "supervisor_provider_requests": 1,
+      "accepted": "REFINE_RETRIEVAL",
+      "decision_source": "policy_default",
+      "rejection_code": null,
+      "decision_reason_code": "PROVIDER_ERROR",
+      "knowledge_retry_performed": true,
+      "ends_like_deterministic_mode": true,
+      "knowledge_assessment_persisted": {
+        "weak": true,
+        "criteria": [
+          "W1_NO_RESULTS"
+        ],
+        "attempt1_reason_codes": [
+          "W1_NO_RESULTS"
+        ]
+      },
+      "fallback_events": [
+        "SUPERVISOR_LLM_FAILED:LLMProviderUnavailable"
+      ],
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true
+    },
+    {
+      "case": "HTTP 429 (supervisor stopped at once)",
+      "choice_eligible": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "provider_schema_enum": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "supervisor_provider_requests": 1,
+      "accepted": "REFINE_RETRIEVAL",
+      "decision_source": "policy_default",
+      "rejection_code": null,
+      "decision_reason_code": "RATE_LIMITED",
+      "knowledge_retry_performed": true,
+      "ends_like_deterministic_mode": true,
+      "knowledge_assessment_persisted": {
+        "weak": true,
+        "criteria": [
+          "W1_NO_RESULTS"
+        ],
+        "attempt1_reason_codes": [
+          "W1_NO_RESULTS"
+        ]
+      },
+      "fallback_events": [
+        "SUPERVISOR_LLM_FAILED:LLMProviderRateLimited",
+        "SUPERVISOR_LLM_DISABLED"
+      ],
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true
+    },
+    {
+      "case": "not JSON",
+      "choice_eligible": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "provider_schema_enum": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "supervisor_provider_requests": 1,
+      "accepted": "REFINE_RETRIEVAL",
+      "decision_source": "policy_default",
+      "rejection_code": "MALFORMED",
+      "decision_reason_code": "INVALID_OUTPUT",
+      "knowledge_retry_performed": true,
+      "ends_like_deterministic_mode": true,
+      "knowledge_assessment_persisted": {
+        "weak": true,
+        "criteria": [
+          "W1_NO_RESULTS"
+        ],
+        "attempt1_reason_codes": [
+          "W1_NO_RESULTS"
+        ]
+      },
+      "fallback_events": [
+        "SUPERVISOR_LLM_FAILED:InvalidAgentOutput"
+      ],
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true
+    },
+    {
+      "case": "worker outside this call's enum (VERIFY)",
+      "choice_eligible": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "provider_schema_enum": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "supervisor_provider_requests": 1,
+      "accepted": "REFINE_RETRIEVAL",
+      "decision_source": "policy_default",
+      "rejection_code": "MALFORMED",
+      "decision_reason_code": "INVALID_OUTPUT",
+      "knowledge_retry_performed": true,
+      "ends_like_deterministic_mode": true,
+      "knowledge_assessment_persisted": {
+        "weak": true,
+        "criteria": [
+          "W1_NO_RESULTS"
+        ],
+        "attempt1_reason_codes": [
+          "W1_NO_RESULTS"
+        ]
+      },
+      "fallback_events": [
+        "SUPERVISOR_LLM_FAILED:InvalidAgentOutput"
+      ],
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true
+    },
+    {
+      "case": "worker outside the vocabulary (FINALIZE)",
+      "choice_eligible": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "provider_schema_enum": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "supervisor_provider_requests": 1,
+      "accepted": "REFINE_RETRIEVAL",
+      "decision_source": "policy_default",
+      "rejection_code": "MALFORMED",
+      "decision_reason_code": "INVALID_OUTPUT",
+      "knowledge_retry_performed": true,
+      "ends_like_deterministic_mode": true,
+      "knowledge_assessment_persisted": {
+        "weak": true,
+        "criteria": [
+          "W1_NO_RESULTS"
+        ],
+        "attempt1_reason_codes": [
+          "W1_NO_RESULTS"
+        ]
+      },
+      "fallback_events": [
+        "SUPERVISOR_LLM_FAILED:InvalidAgentOutput"
+      ],
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true
+    },
+    {
+      "case": "forged authority fields (tenant_id, approve)",
+      "choice_eligible": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "provider_schema_enum": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "supervisor_provider_requests": 1,
+      "accepted": "REFINE_RETRIEVAL",
+      "decision_source": "policy_default",
+      "rejection_code": "MALFORMED",
+      "decision_reason_code": "INVALID_OUTPUT",
+      "knowledge_retry_performed": true,
+      "ends_like_deterministic_mode": true,
+      "knowledge_assessment_persisted": {
+        "weak": true,
+        "criteria": [
+          "W1_NO_RESULTS"
+        ],
+        "attempt1_reason_codes": [
+          "W1_NO_RESULTS"
+        ]
+      },
+      "fallback_events": [
+        "SUPERVISOR_LLM_FAILED:InvalidAgentOutput"
+      ],
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true
+    },
+    {
+      "case": "SUPERVISOR_MAX_DECISIONS=0",
+      "choice_eligible": [
+        "DIAGNOSE",
+        "REFINE_RETRIEVAL"
+      ],
+      "provider_schema_enum": null,
+      "supervisor_provider_requests": 0,
+      "accepted": "REFINE_RETRIEVAL",
+      "decision_source": "policy_default",
+      "rejection_code": null,
+      "decision_reason_code": "MAX_DECISIONS",
+      "knowledge_retry_performed": true,
+      "ends_like_deterministic_mode": true,
+      "knowledge_assessment_persisted": {
+        "weak": true,
+        "criteria": [
+          "W1_NO_RESULTS"
+        ],
+        "attempt1_reason_codes": [
+          "W1_NO_RESULTS"
+        ]
+      },
+      "fallback_events": [
+        "SUPERVISOR_SKIPPED:MAX_DECISIONS"
+      ],
+      "status": "COMPLETED_AWAITING_REVIEW",
+      "verification_ran": true
+    }
+  ],
+  "finalisation_invariant": [
+    {
+      "mode": "deterministic",
+      "verification_omitted_by_a_broken_worker": true,
+      "status": "FAILED_FINAL",
+      "error_code": "INTERNAL_ERROR",
+      "message": "VERIFICATION_SKIPPED: the analysis reached finalisation without verification.",
+      "proposed_actions": 0
+    },
+    {
+      "mode": "supervisor",
+      "verification_omitted_by_a_broken_worker": true,
+      "status": "FAILED_FINAL",
+      "error_code": "INTERNAL_ERROR",
+      "message": "VERIFICATION_SKIPPED: the analysis reached finalisation without verification.",
+      "proposed_actions": 0
+    }
+  ],
+  "notes": [
+    "With every optional worker off each state has exactly one eligible worker, so supervisor mode makes zero routing calls and re-expresses the deterministic path (docs/09 8.2).",
+    "The Critic (Phase 4) does not exist yet: the policy rows for it are implemented and tested, but the graph builder always passes critic_enabled=False.",
+    "P3.6 (live evaluation) is deferred: with the approved defaults there is no genuine choice to exercise.",
+    "v2 supersedes v1 (kept unchanged): the fallback default is now the deterministic next worker (the refine step), every supervisor decision is exactly one provider request, and the weak-retrieval assessment is persisted whichever worker is chosen."
+  ]
+}

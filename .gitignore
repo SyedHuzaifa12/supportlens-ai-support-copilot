@@ -1,7 +1,31 @@
+# ───────── Secrets and local configuration (never commit) ─────────
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+secrets/
+frontend/.env.local
+frontend/.env.*.local
+
+# ───────── Internal planning material (kept locally, not part of the repository) ─────────
+docs/
+/SupportLens_*.md
+/*prototype*.html
+/*Prompt*.md
+*_Prompt.md
+.claude/
+CLAUDE.md
+scratch/
+tmp/
+
+# ───────── Python ─────────
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -9,10 +33,33 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 build/
 dist/
-# generated evaluation output is committed deliberately under reports/, not here
+# generated evaluation output is committed deliberately under backend/reports/, not here
+
+# ───────── Frontend ─────────
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.vite/
+.netlify/
+# local visual-check output (frontend/scripts/screenshots.mjs)
+frontend/screenshots/
+
+# ───────── Models, caches, local data ─────────
+.cache/
+hf_cache/
+*.sqlite3
+*.db
+
+# ───────── Logs, editors, OS ─────────
 *.log
+npm-debug.log*
 .idea/
 .vscode/
+*.swp
+.DS_Store
+Thumbs.db

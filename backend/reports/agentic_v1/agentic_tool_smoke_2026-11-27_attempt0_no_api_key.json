@@ -1,0 +1,12 @@
+{
+  "kind": "LIVE Groq native tool-calling smoke test (synthetic prompt; no customer data)",
+  "model": "openai/gpt-oss-20b",
+  "date": "2026-11-27T15:17:25Z",
+  "sdk_version": "1.7.0",
+  "parallel_tool_calls_sent": true,
+  "max_requests": 3,
+  "steps": [],
+  "verdict": "STOPPED:NO_API_KEY",
+  "exit_code": 3,
+  "requests_made": 0
+}

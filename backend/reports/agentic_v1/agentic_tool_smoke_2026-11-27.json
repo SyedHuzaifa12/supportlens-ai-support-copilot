@@ -1,0 +1,96 @@
+{
+  "kind": "LIVE Groq native tool-calling smoke test (synthetic prompt; no customer data)",
+  "model": "openai/gpt-oss-20b",
+  "date": "2026-11-27T15:20:31Z",
+  "sdk_version": "1.7.0",
+  "parallel_tool_calls_sent": true,
+  "max_requests": 3,
+  "steps": [
+    {
+      "step": "S1",
+      "sent_params": [
+        "max_completion_tokens",
+        "messages",
+        "model",
+        "parallel_tool_calls",
+        "reasoning_effort",
+        "temperature",
+        "timeout",
+        "tool_choice",
+        "tools"
+      ],
+      "latency_ms": 1109.0,
+      "http": 200,
+      "usage": {
+        "prompt_tokens": 159,
+        "completion_tokens": 27
+      },
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+        {
+          "id": "fc_377e78c7-5907-4181-9442-fda68228c8fa",
+          "type": "function",
+          "name": "get_integration_status",
+          "arguments_is_json_object": true
+        }
+      ],
+      "content_chars": 0
+    },
+    {
+      "step": "S2",
+      "sent_params": [
+        "max_completion_tokens",
+        "messages",
+        "model",
+        "parallel_tool_calls",
+        "reasoning_effort",
+        "temperature",
+        "timeout",
+        "tool_choice",
+        "tools"
+      ],
+      "latency_ms": 391.0,
+      "http": 200,
+      "usage": {
+        "prompt_tokens": 209,
+        "completion_tokens": 48
+      },
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "content_chars": 108
+    },
+    {
+      "step": "S3",
+      "sent_params": [
+        "max_completion_tokens",
+        "messages",
+        "model",
+        "parallel_tool_calls",
+        "reasoning_effort",
+        "response_format",
+        "temperature",
+        "timeout",
+        "tool_choice",
+        "tools"
+      ],
+      "http": 400,
+      "error_code": null,
+      "error_type": "invalid_request_error",
+      "mentions_parallel_tool_calls": false,
+      "latency_ms": 78.0,
+      "outcome": "rejected"
+    }
+  ],
+  "verdict": "NATIVE_TOOL_CALLING_OK",
+  "exit_code": 0,
+  "requests_made": 3,
+  "assumptions": {
+    "A1_tools_accepted_and_tool_call_returned": true,
+    "A2_tool_call_shape_id_type_name_arguments": true,
+    "A3_follow_up_with_tool_result_gives_final_message": true,
+    "A4_tools_with_strict_json_schema": "rejected",
+    "A5_parallel_tool_calls_false": "accepted",
+    "A6_usage_returned": true,
+    "A7_reasoning_field_present": true
+  }
+}

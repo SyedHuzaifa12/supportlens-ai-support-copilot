@@ -1,0 +1,63 @@
+{
+  "experiment": "agentic_p2_adaptive_retrieval_heldout_v1",
+  "registered_on": "2026-11-27",
+  "question": "Does one rewrite-and-retry on a weak first retrieval improve retrieval?",
+  "configurations": {
+    "baseline": "first retrieval pass only (KNOWLEDGE_AGENT_ENABLED=false)",
+    "knowledge_agent": "first pass + at most one rewrite/retry when W1 (no results from a healthy retrieval) holds; W2 and W3 off (no calibrated threshold)"
+  },
+  "thresholds": {
+    "w2_weak_score_threshold": null,
+    "w3_min_distinct_docs": null
+  },
+  "model": "openai/gpt-oss-20b",
+  "live_rails": {
+    "aggregate_token_budget": 8000,
+    "per_call_max_output_tokens": 800,
+    "llm_max_retries": 0,
+    "llm_max_repair_attempts": 0,
+    "fallback_provider": null,
+    "stop_on": [
+      "HTTP 429",
+      "request rejected (credentials/model)"
+    ]
+  },
+  "metrics": [
+    "retry rate",
+    "false-retry rate",
+    "Hit@1/3/5",
+    "Recall@5",
+    "MRR (before vs after)",
+    "forbidden-source violations",
+    "cross-tenant sources",
+    "tokens",
+    "latency"
+  ],
+  "statistics": {
+    "intervals": "Wilson 95% for rates; seeded paired bootstrap 95% for Recall@5 change",
+    "bootstrap_seed": 20261128,
+    "bootstrap_iterations": 10000,
+    "min_retries_for_a_claim": 5
+  },
+  "decision_rule": {
+    "enable_by_default_only_if_all": {
+      "gain": "the paired Recall@5 difference (knowledge agent minus baseline) is > 0 and its 95% paired-bootstrap interval excludes 0 (the gain exceeds the sampling noise)",
+      "enough_retries": "at least 5 answerable queries were actually retried",
+      "no_forbidden_sources": "forbidden-source violations after the retry == 0",
+      "no_cross_tenant": "cross-tenant sources after the retry == 0",
+      "acceptable_cost": "the run was not stopped and used <= 8000 actual tokens"
+    },
+    "otherwise": "KNOWLEDGE_AGENT_ENABLED stays false and the report says why"
+  },
+  "frozen_inputs": {
+    "ticket_query_dataset_sha256": "0d3097c798fca6edb83e48e30b4e859eb9a47542380a430959cec1cde52f79ad",
+    "source_sha256": {
+      "app/evaluation/agentic/heldout.py": "48db7d96eaeff42936141371444b1afde5b2f7dcdf74c5835e8339c90cfb6df5",
+      "app/evaluation/agentic/knowledge.py": "234899390d7e228750afea330c3f37840b6d03fe4dbd31e5c048529413057ecf",
+      "app/agents/knowledge_agent.py": "d8a9dbcc04ec8d487ca8b53f5c9f2adb00dccefccef54f243ad536e8d8710fff",
+      "app/agents/prompts/knowledge_rewrite.v1.md": "f0b771f08fcb7c5001b5af00d67abd29c945d57a773443c2892283abe002b5b5",
+      "app/agents/prompts/common.v1.md": "c05e04e58babed94df9d969d511b5ab9662898b747ec09e28cb87f7447ea16fa"
+    }
+  },
+  "repeats": "none: one run per configuration; run-to-run variance is therefore unmeasured"
+}

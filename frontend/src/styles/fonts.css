@@ -1,0 +1,17 @@
+/* Subsets of Instrument Sans and JetBrains Mono (both SIL Open Font License 1.1), extracted unchanged from the
+   approved prototype so the UI keeps its typography. Served as real assets instead of base64 data URIs. */
+@font-face {
+  font-family: 'SL Instrument';
+  src: url('../assets/fonts/instrument-sans-subset.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SL Mono';
+  src: url('../assets/fonts/jetbrains-mono-subset.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}

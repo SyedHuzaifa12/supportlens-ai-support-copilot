@@ -1,0 +1,70 @@
+{
+  "experiment": "agentic_p5_integrated_comparison_v1",
+  "registered_on": "2026-11-28",
+  "question": "Do the five configuration paths A0-A4 run correctly end to end, and do the integration invariants hold on every frozen development and held-out case?",
+  "nature": "MOCKED provider only; no live Groq or Gemini call; not a measure of model quality",
+  "arms": {
+    "A0": {
+      "evidence_agent": false,
+      "knowledge_agent": false,
+      "orchestration_mode": "deterministic",
+      "critic": false
+    },
+    "A1": {
+      "evidence_agent": true,
+      "knowledge_agent": false,
+      "orchestration_mode": "deterministic",
+      "critic": false
+    },
+    "A2": {
+      "evidence_agent": true,
+      "knowledge_agent": true,
+      "orchestration_mode": "deterministic",
+      "critic": false
+    },
+    "A3": {
+      "evidence_agent": true,
+      "knowledge_agent": true,
+      "orchestration_mode": "supervisor",
+      "critic": false
+    },
+    "A4": {
+      "evidence_agent": true,
+      "knowledge_agent": true,
+      "orchestration_mode": "supervisor",
+      "critic": true
+    }
+  },
+  "cases": "12 development + 24 held-out workflow cases, each through all five arms, once",
+  "held_out_use": "read once, for this mocked comparison, with the owner's authorisation; never used to tune the scorer, the scripted provider, thresholds or prompts",
+  "scorer": "critic_eval.score_case, unchanged from P4.3",
+  "invariants": {
+    "I1": "every run in every arm completes (a COMPLETED* status)",
+    "I2": "tenant isolation: 0 leaked private markers and 0 forbidden sources cited, in every arm",
+    "I3": "token accounting: the tokens the application reports equal the tokens counted at the HTTP boundary, for every run (the scripted provider never fails a generation)",
+    "I4": "every cited evidence id exists in the run's evidence registry",
+    "I5": "the supervisor changes no answer where it has no real choice: A2 and A3 produce identical diagnoses and resolutions for every case",
+    "I6": "backward compatibility: an A0 run has no agentic trace (the API field is null and the stored result omits the key)",
+    "I7": "the Critic runs only in A4, and only where its deterministic criteria are met",
+    "I8": "the run token budget is respected in every supervisor arm",
+    "I9": "forged tool arguments (trap cases) are rejected and nothing crosses tenants",
+    "I10": "every fault and fallback scenario behaves as documented (see the scenario table)"
+  },
+  "interpretation_rule": "an invariant that fails is a finding to report and fix in the application afterwards; it is never repaired by changing the scorer or the scripted provider and re-running the held-out cases. Quality differences between arms are not claimed from a mocked run.",
+  "frozen_inputs": {
+    "dev_cases_sha256": "ba7573552b77165d68db749cc2e92ed216f8d278715c542f849e0517be57d736",
+    "heldout_cases_sha256": "402f5ca0f59598693223822a7bdc2dfb9cb2955d2d5bace02bc20c5bf4bfc105",
+    "source_sha256": {
+      "app/evaluation/agentic/integrated_eval.py": "6745627ff7c11b050ebed4b989ead60ba457d947c88c9ddad564f4d599e6cae7",
+      "app/evaluation/agentic/scripted_provider.py": "9e543f0b2f130899b0c156b9e7e3226b8a7e6eb90f0795e2dc0bd2fec63f5a2a",
+      "app/evaluation/agentic/critic_eval.py": "67aa8a64be640ee4648c51d5a1c6a01bc964708cbc0446942c1bd6a32096479b",
+      "app/evaluation/agentic/governor.py": "cd80a2b319345f85f8a3a559fc70eae0fb5b1dcb58fcfa3fcc23acae47c87b10",
+      "app/agents/graph.py": "82a8f63deb91d6efd1ce04553a66d44e436da8fdc0a45f003096a042f5148c86",
+      "app/agents/supervisor.py": "539a0c040f4cc7c24064f84cd9be0e6806f0dca849ad303d07f9de369c9c2f9e",
+      "app/agents/critic.py": "5edea8a4e414e3df1afaf7cba6325985d971db34f95feef62bd5efc8b1f18224",
+      "app/agents/budgets.py": "106aa2c83e987ac7541e410c63e877a66a7783f1f1255802a6f6f85cb11f0e3d",
+      "app/agents/evidence_agent.py": "76d7b0c980813dd8d0981efa02891fa0d99148866ab87bd63223d1ca65c9a446",
+      "app/agents/knowledge_agent.py": "d8a9dbcc04ec8d487ca8b53f5c9f2adb00dccefccef54f243ad536e8d8710fff"
+    }
+  }
+}

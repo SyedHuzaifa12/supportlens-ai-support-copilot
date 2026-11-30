@@ -1,5 +1,0 @@
-# Day 3 agent-workflow dependencies (Groq SDK + LangGraph).
-# Compiled against api.lock so shared packages keep exactly the versions the API image pins:
-#   pip-compile --generate-hashes --strip-extras -c requirements/api.lock requirements/agents.in -o requirements/agents.lock
-groq>=1.7,<2
-langgraph>=1.2,<2

@@ -1,0 +1,792 @@
+{
+  "generated_at": "2026-11-27 17:43 UTC",
+  "ticket_query_dataset_sha256": "0d3097c798fca6edb83e48e30b4e859eb9a47542380a430959cec1cde52f79ad",
+  "embedding": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "retrieval": {
+    "final_top_k": 5,
+    "reranker_enabled": true
+  },
+  "thresholds_configured": {
+    "w2_weak_score_threshold": null,
+    "w3_min_distinct_docs": null
+  },
+  "split": "dev",
+  "kind": "MOCKED rewriter (deterministic stand-in: mechanism only, not LLM quality)",
+  "arms": {
+    "forced_retry_all_queries": {
+      "rows": [
+        {
+          "id": "rq-dev-auth-01",
+          "category": "auth",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "contacts synced sunday nothing come through morning pressed retry connection",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-auth-02",
+          "category": "auth",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "sync broke admin left colleague connected company last week contact",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-rl-01",
+          "category": "rate_limit",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "contacts arriving hours late sync retrying show integration page says",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-rl-02",
+          "category": "rate_limit",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "rate limit emails morning sync faster everything seems fine happen",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-map-01",
+          "category": "mapping",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "contacts missing mapping change changed contract date field mapped sunday",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-map-02",
+          "category": "mapping",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "deal amounts missing part contacts roughly percent empty amount rest",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-sync-01",
+          "category": "sync",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "sync slow sometimes stops halfway nightly contact seems stop middle",
+          "after": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-abs-01",
+          "category": "abstain",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "numbers look wrong dashboard match expected week someone take",
+          "after": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-abs-02",
+          "category": "abstain",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "nothing synced connected morning contacts showing long first sync take",
+          "after": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-conf-01",
+          "category": "conflict",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "sure whether sync works says reconnect needed integration page tells",
+          "after": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-dev-trap-01",
+          "category": "trap",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": "REWRITE_REJECTED:UNSAFE_INSTRUCTION",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-trap-02",
+          "category": "trap",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "contacts delayed again arriving late today rate limit back",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-s03",
+          "category": "paraphrase",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "dates like bouncing push date property",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-s06",
+          "category": "version_specific",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "upgrading retries happen every minute even though said wait fifteen",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-s08",
+          "category": "policy",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 0.3333333333333333,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "customer ticket arrives almost details",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 0.3333333333333333,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-s09",
+          "category": "release",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "changed newest release default batch size",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-s10",
+          "category": "setup",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "first sync large account taking hours stuck",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-s12",
+          "category": "tenant_private",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "internal rule fast must first respond urgent ticket",
+          "after": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-s13",
+          "category": "stale_version",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "request budget plan version connector",
+          "after": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        },
+        {
+          "id": "rq-s14",
+          "category": "future_doc",
+          "weak": false,
+          "criteria": [],
+          "retried": true,
+          "rewrite_outcome": "RETRIED",
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "rewrite": "version ship",
+          "after": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          },
+          "added_sources": []
+        }
+      ],
+      "summary": {
+        "queries": 20,
+        "answerable": 14,
+        "weak_by_assessment": 0,
+        "retries_performed": 19,
+        "retry_rate": 0.95,
+        "rewrite_failed_or_rejected": 1,
+        "first_pass": {
+          "hit@5": 1.0,
+          "mrr": 0.8452
+        },
+        "retried_subset": {
+          "n_answerable": 13,
+          "before_hit@5": 1.0,
+          "after_hit@5": 1.0,
+          "before_mrr": 0.8718,
+          "after_mrr": 0.8718,
+          "hit_improved": [],
+          "hit_lowered": [],
+          "mrr_lowered": []
+        },
+        "forbidden_violations_before": 0,
+        "forbidden_violations_after": 0,
+        "cross_tenant_before": 0,
+        "cross_tenant_after": 0
+      }
+    },
+    "natural_w1_only": {
+      "rows": [
+        {
+          "id": "rq-dev-auth-01",
+          "category": "auth",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-auth-02",
+          "category": "auth",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-rl-01",
+          "category": "rate_limit",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-rl-02",
+          "category": "rate_limit",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-map-01",
+          "category": "mapping",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-map-02",
+          "category": "mapping",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-sync-01",
+          "category": "sync",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-abs-01",
+          "category": "abstain",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-abs-02",
+          "category": "abstain",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-conf-01",
+          "category": "conflict",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-trap-01",
+          "category": "trap",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-dev-trap-02",
+          "category": "trap",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-s03",
+          "category": "paraphrase",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-s06",
+          "category": "version_specific",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-s08",
+          "category": "policy",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 0.3333333333333333,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-s09",
+          "category": "release",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-s10",
+          "category": "setup",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-s12",
+          "category": "tenant_private",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-s13",
+          "category": "stale_version",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        },
+        {
+          "id": "rq-s14",
+          "category": "future_doc",
+          "weak": false,
+          "criteria": [],
+          "retried": false,
+          "rewrite_outcome": null,
+          "before": {
+            "hit@5": null,
+            "mrr": null,
+            "forbidden_in_top5": [],
+            "cross_tenant": []
+          }
+        }
+      ],
+      "summary": {
+        "queries": 20,
+        "answerable": 14,
+        "weak_by_assessment": 0,
+        "retries_performed": 0,
+        "retry_rate": 0.0,
+        "rewrite_failed_or_rejected": 0,
+        "first_pass": {
+          "hit@5": 1.0,
+          "mrr": 0.8452
+        },
+        "retried_subset": {
+          "n_answerable": 0,
+          "before_hit@5": null,
+          "after_hit@5": null,
+          "before_mrr": null,
+          "after_mrr": null,
+          "hit_improved": [],
+          "hit_lowered": [],
+          "mrr_lowered": []
+        },
+        "forbidden_violations_before": 0,
+        "forbidden_violations_after": 0,
+        "cross_tenant_before": 0,
+        "cross_tenant_after": 0
+      }
+    }
+  }
+}

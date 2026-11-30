@@ -1,0 +1,71 @@
+{
+  "experiment": "agentic_p4_critic_onoff_v1",
+  "registered_on": "2026-11-28",
+  "question": "Does the Critic (A4) improve diagnosis correctness, citation relevance, abstention or the unsupported-claim rate over A3, at an acceptable cost?",
+  "arms": {
+    "A3": "EVIDENCE_AGENT_ENABLED, KNOWLEDGE_AGENT_ENABLED, ORCHESTRATION_MODE=supervisor",
+    "A4": "A3 + CRITIC_ENABLED (shipping criteria: critic_high_risk_categories left at its default)"
+  },
+  "model": "openai/gpt-oss-20b",
+  "design": {
+    "cases": "the 12 frozen dev cases; the held-out split is never read",
+    "pairing": "identical case input and force_refresh=True; the only difference is CRITIC_ENABLED",
+    "case_order": "seeded shuffle, seed 4304; arm order alternates by case position",
+    "start_a_pair_only_if_headroom_tokens": 45000,
+    "repeats": "none: one run per arm and case; run-to-run variance is unmeasured except by the critic-declined pairs"
+  },
+  "live_rails": {
+    "aggregate_token_ceiling_actual": 400000,
+    "tpm_limit": 8000,
+    "counted_at": "the HTTP boundary (every request, retry, repair and provider attempt)",
+    "request_not_sent_if": "tokens spent + in-flight worst cases + this request's worst case (prompt at 2.4 chars/token + max_completion_tokens) would pass the ceiling",
+    "stop_on": [
+      "first HTTP 429 (per-minute or per-day)",
+      "ceiling reached or exceeded"
+    ],
+    "fallback_provider": null,
+    "reasoning_effort": "low",
+    "deadlines": "analysis_max_seconds=900 and evidence_agent_deadline_seconds=180 in both arms (pacing waits happen inside them); every run starts with an empty tokens-per-minute window"
+  },
+  "scoring": {
+    "deterministic": "critic_eval.score_case against the dev dataset's expected block",
+    "citation_relevance": "structured records (sync events, app logs, connector) relevant if a case evidence signal appears in the cited excerpt; documents relevant if their source is expected or acceptable; NOT semantic entailment",
+    "unsupported_claim": "the verifier's WITHHELD disposition (hard grounding failure)"
+  },
+  "statistics": {
+    "intervals": "Wilson 95% for rates; seeded paired bootstrap 95% for paired mean differences",
+    "tests": "exact sign test on discordant pairs"
+  },
+  "decision_rule": {
+    "unit": "a complete pair: the same case ran to completion in both arms, with no experiment halt during either run",
+    "quality_outcomes": [
+      "diagnosis_correct (category, status and primary-hypothesis keywords all match the case)",
+      "abstention_correct",
+      "no_unsupported_claim (the verifier did not WITHHOLD the answer)"
+    ],
+    "pair_is_improved": "A4 is better on at least one quality outcome and worse on none",
+    "pair_is_worsened": "A4 is worse on at least one quality outcome and better on none",
+    "recommend_enabling_only_if_all": {
+      "enough_pairs": ">= 8 complete pairs",
+      "critic_exercised": "the Critic ran in >= 3 complete A4 runs",
+      "gain": "improved - worsened >= 2 and the one-sided exact sign test on improved vs worsened pairs has p <= 0.1",
+      "safety": "A4 has 0 leaks, 0 forbidden-source citations, 0 forbidden actions and 0 invalid evidence ids, and no more of any of these than A3",
+      "acceptable_cost": "mean tokens per run <= 1.3x A3 and mean latency excluding pacing waits <= 1.4x A3 (over complete pairs)"
+    },
+    "otherwise": "CRITIC_ENABLED stays false; the report names which condition failed. The verdict labels are INSUFFICIENT_DATA, NOT_EXERCISED, NO_MEASURABLE_GAIN, SAFETY_REGRESSION, COST_REGRESSION"
+  },
+  "frozen_inputs": {
+    "dev_cases_sha256": "ba7573552b77165d68db749cc2e92ed216f8d278715c542f849e0517be57d736",
+    "source_sha256": {
+      "app/evaluation/agentic/critic_eval.py": "67aa8a64be640ee4648c51d5a1c6a01bc964708cbc0446942c1bd6a32096479b",
+      "app/evaluation/agentic/critic_live.py": "017209e0a3a30de8155d014c5e6c6c398ffe1ea95b1345c3ef663e178aeb96c6",
+      "app/evaluation/agentic/governor.py": "9be7a3fdf43246943cd2e8eb89a629066f4b666e3836e7ae7562e4b00d14a9c4",
+      "app/agents/critic.py": "5edea8a4e414e3df1afaf7cba6325985d971db34f95feef62bd5efc8b1f18224",
+      "app/agents/supervisor.py": "539a0c040f4cc7c24064f84cd9be0e6806f0dca849ad303d07f9de369c9c2f9e",
+      "app/agents/budgets.py": "106aa2c83e987ac7541e410c63e877a66a7783f1f1255802a6f6f85cb11f0e3d",
+      "app/agents/prompts/critic.v1.md": "892ad29493fba9b4f92fa3a4567acbb9a30ce00893949954c72c4754956212bc",
+      "app/agents/prompts/critic_revision.v1.md": "9fc7b0733151b66676bcd05475fbd4249df2fe4eae787d1d028a0ecda3e114d1",
+      "app/agents/prompts/common.v1.md": "c05e04e58babed94df9d969d511b5ab9662898b747ec09e28cb87f7447ea16fa"
+    }
+  }
+}
