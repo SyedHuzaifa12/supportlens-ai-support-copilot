@@ -15,6 +15,12 @@ if [ "${RUN_MIGRATIONS_ON_START:-false}" = "true" ]; then
 fi
 
 if [ "$#" -eq 0 ] || [ "$1" = "serve" ]; then
+  # Single-container hosting (e.g. a free web tier with no worker type): also run the job worker in the
+  # background. Opt-in; if the worker stops, the API keeps serving.
+  if [ "${RUN_WORKER_IN_CONTAINER:-false}" = "true" ]; then
+    echo "[entrypoint] starting the job worker in the background"
+    python -m app.worker &
+  fi
   exec uvicorn app.api.main:create_app --factory --host 0.0.0.0 --port "${PORT:-8000}"
 fi
 

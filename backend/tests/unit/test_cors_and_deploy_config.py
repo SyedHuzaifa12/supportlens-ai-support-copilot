@@ -136,6 +136,12 @@ def test_migrations_do_not_run_on_every_start_unless_asked() -> None:
     assert "alembic upgrade head" in text
 
 
+def test_the_worker_runs_beside_the_api_only_when_asked() -> None:
+    text = entrypoint()
+    assert 'RUN_WORKER_IN_CONTAINER:-false}" = "true"' in text  # off unless opted in
+    assert text.index("python -m app.worker &") < text.index("exec uvicorn")  # backgrounded before the API
+
+
 def test_other_commands_are_passed_through() -> None:
     assert 'exec "$@"' in entrypoint()
 
