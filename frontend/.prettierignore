@@ -1,0 +1,6 @@
+dist
+node_modules
+coverage
+screenshots
+package-lock.json
+src/styles/app.css

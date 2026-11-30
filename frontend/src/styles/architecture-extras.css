@@ -1,0 +1,87 @@
+/* Additions for the React Architecture and Evaluation pages (on top of the ported prototype styles). */
+
+/* "Not implemented" row under the platform layers */
+.arch-notimpl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+}
+.arch-notimpl > .caption {
+  flex: 1 1 100%;
+}
+.arch-notimpl .anode {
+  flex: 1 1 220px;
+}
+
+/* Spacing for callouts inside the detail drawer and above the configuration table */
+.ad-note {
+  margin-top: 14px;
+}
+.cfg-callout {
+  margin-bottom: 12px;
+}
+
+/* Evaluation page */
+.eval-snapshot {
+  display: flex;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.metric .m-source {
+  font: var(--t-data-sm);
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+.metric.failed .m-value {
+  color: var(--danger);
+  font-size: 21px;
+}
+.metric.notex .m-value {
+  color: var(--text-2);
+  font-size: 21px;
+}
+.eval-callout {
+  margin-top: 16px;
+}
+.eval-list {
+  display: grid;
+  gap: 0;
+}
+.eval-row {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font: var(--t-body-sm);
+}
+.eval-row:last-child {
+  border-bottom: 0;
+}
+.eval-row b {
+  font: var(--t-label);
+  color: var(--text);
+}
+.eval-row .muted p + p {
+  margin-top: 4px;
+}
+.eval-sources {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+}
+.eval-sources code {
+  color: var(--text-2);
+}
+@media (max-width: 900px) {
+  .eval-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

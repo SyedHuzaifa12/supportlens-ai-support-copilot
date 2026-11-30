@@ -1,0 +1,327 @@
+/* Additions for the React app, built from the prototype's tokens. Kept separate from the ported app.css. */
+
+#root {
+  height: 100%;
+}
+
+/* Real API connection indicator (probes /health and /ready) */
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  font: var(--t-caption);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  white-space: nowrap;
+}
+.conn-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.conn-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+  display: inline-block;
+}
+.conn-pill.ok i {
+  background: var(--success);
+}
+.conn-pill.warn i {
+  background: var(--warning);
+}
+.conn-pill.bad {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+}
+.conn-pill.bad i {
+  background: var(--danger);
+}
+.conn-pill.checking i {
+  animation: shimmer-dot 1.2s ease-in-out infinite;
+}
+@keyframes shimmer-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Identity + preferences menu anchored under the top-bar chip */
+.prefs-wrap {
+  position: relative;
+}
+.prefs-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+}
+.user-chip .avatar svg {
+  color: #e8f2ff;
+}
+.pm-head .avatar svg {
+  color: #e8f2ff;
+}
+
+/* Mobile navigation drawer reuses the sidebar items */
+.mobile-nav .nav-list {
+  padding: 0;
+}
+.mobile-nav .nav-item .lbl,
+.mobile-nav .nav-item .count {
+  display: inline !important;
+}
+.mobile-nav .nav-item {
+  justify-content: flex-start !important;
+  padding: 0 10px !important;
+}
+.mobile-nav .nav-item .count {
+  margin-left: auto;
+}
+
+/* Links inside table rows keep the row's text style */
+.row-link {
+  color: inherit;
+}
+.row-link:hover {
+  text-decoration: none;
+}
+a.nav-item:hover {
+  text-decoration: none;
+}
+
+/* Fourth priority level (the backend has urgent / high / normal / low) */
+.prio.p3 .bars i:nth-child(1) {
+  background: var(--steel);
+}
+.prio.p4 {
+  color: var(--text-3);
+}
+.prio.p4 .bars i {
+  background: var(--border-strong);
+}
+
+/* "Simulated action — no external system is changed." */
+.sim-note {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font: var(--t-label);
+  color: var(--steel);
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  border: 1px dashed color-mix(in srgb, var(--steel) 45%, transparent);
+  background: var(--steel-subtle);
+}
+.sim-note.compact {
+  font: var(--t-caption);
+  padding: 3px 8px;
+  width: fit-content;
+}
+
+/* A cited id that is not in the run's ledger */
+.cite.bad {
+  color: var(--danger);
+  background: var(--danger-subtle);
+  cursor: help;
+}
+
+/* Verification line tones */
+.verify-line.vl-warn > svg {
+  color: var(--warning);
+}
+.verify-line.vl-bad > svg {
+  color: var(--danger);
+}
+.verify-line b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Ticket card: recent sync events */
+.sync-events {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+.sync-events li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font: var(--t-body-sm);
+}
+.dot.success {
+  background: var(--success);
+}
+.dot.failure {
+  background: var(--danger);
+}
+.dot.pending {
+  background: var(--warning);
+}
+.bad-text {
+  color: var(--danger);
+}
+
+/* Overview */
+.metric-link {
+  text-align: left;
+  transition: background var(--dur-1);
+}
+.metric-link:hover {
+  background: var(--surface-2);
+}
+.feed-link {
+  color: inherit;
+  border-radius: var(--r-xs);
+}
+.feed-link:hover {
+  text-decoration: none;
+  background: var(--surface-2);
+}
+
+/* Spacing helpers */
+.mb-12 {
+  margin-bottom: 12px;
+}
+.mt-12 {
+  margin-top: 12px;
+}
+
+/* Errors and "not exposed" notes */
+.error-state {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border-strong));
+}
+.error-state .e-title svg {
+  color: var(--danger);
+}
+.not-exposed {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+/* Knowledge */
+.kb-chunk {
+  list-style: none;
+}
+
+/* Investigation: the run selector sits in the status strip */
+.status-meta .select {
+  max-width: 280px;
+}
+
+@media (max-width: 900px) {
+  .conn-pill .lbl {
+    display: none;
+  }
+  .conn-pill {
+    padding: 0 7px;
+  }
+}
+@media (max-width: 560px) {
+  .status-meta {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .status-meta .select {
+    max-width: 100%;
+  }
+}
+
+/* Many citations on one claim must wrap instead of widening the column */
+.cite-group {
+  flex-wrap: wrap;
+  white-space: normal;
+  row-gap: 2px;
+}
+.claim {
+  grid-template-columns: 14px minmax(0, 1fr);
+}
+
+/* Phones: segmented filters wrap inside toolbars instead of being clipped */
+@media (max-width: 560px) {
+  .toolbar .seg {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- public demo landing (sign-in gate) */
+.landing {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--s-6) var(--s-4);
+  background: var(--canvas);
+  color: var(--text);
+}
+.landing-card {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding: var(--s-8) var(--s-6);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.landing-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.landing-title {
+  font: var(--t-display);
+  margin: 0;
+}
+.landing-lead {
+  font: var(--t-body);
+  color: var(--text-2);
+  margin: 0;
+}
+.landing-cta {
+  height: 40px;
+  padding: 0 var(--s-5);
+}
+.landing-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.landing-facts li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: var(--s-2);
+  font: var(--t-body-sm);
+  color: var(--text-2);
+}
+.landing-facts li svg {
+  margin-top: 2px;
+  color: var(--accent);
+}
+.landing-facts b {
+  color: var(--text);
+  font-weight: 600;
+}
+.landing-foot {
+  color: var(--text-3);
+  margin: 0;
+}
+.landing .callout {
+  width: 100%;
+}
+@media (max-width: 480px) {
+  .landing-card {
+    padding: var(--s-6) var(--s-4);
+  }
+}

@@ -1,0 +1,1088 @@
+{
+  "generated_at": "2026-11-27 17:44 UTC",
+  "ticket_query_dataset_sha256": "0d3097c798fca6edb83e48e30b4e859eb9a47542380a430959cec1cde52f79ad",
+  "embedding": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "retrieval": {
+    "final_top_k": 5,
+    "reranker_enabled": true
+  },
+  "thresholds_configured": {
+    "w2_weak_score_threshold": null,
+    "w3_min_distinct_docs": null
+  },
+  "split": "golden47",
+  "kind": "MOCKED rewriter, retry forced on every query",
+  "forced_retry_all_queries": {
+    "rows": [
+      {
+        "id": "auth-01",
+        "category": "error_code",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "auth_expired invalid_grant connector shows auth expired logs invalid",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "auth-02",
+        "category": "paraphrase",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "pressing retry connection button failing oauth token revoked",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "auth-03",
+        "category": "paraphrase",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "admin originally integration left company nothing syncs",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "auth-04",
+        "category": "version_specific",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "refresh token expires days inactivity versions apply",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "auth-05",
+        "category": "policy",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "auth_expired schedule sync retry connector whose status",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": [
+          "KB-FAQ-SYNC-001"
+        ]
+      },
+      {
+        "id": "auth-06",
+        "category": "escalation",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "auth_expired customer reauthorised connector shows auth expired",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "auth-07",
+        "category": "error_code",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "invalid_grant invalid grant",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "rl-01",
+        "category": "error_code",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "rate_limited http_429 connector status rate limited sync events",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "rl-02",
+        "category": "paraphrase",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "retries going every minute even though server told wait fifteen",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "rl-03",
+        "category": "version_specific",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "many requests minute growth plan",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "rl-04",
+        "category": "version_specific",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "many requests minute growth plan",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "rl-05",
+        "category": "paraphrase",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 0.5,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "long wait between retries retry-after header",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 0.5,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "rl-06",
+        "category": "policy",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "support trigger retry right connector throttled",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "rl-07",
+        "category": "stale_version",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "growth plan request limit",
+        "after": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "rl-08",
+        "category": "version_specific",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "default batch size syncing contacts",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "ki-01",
+        "category": "known_issue",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "retry-after retry scheduler fixed",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "ki-02",
+        "category": "known_issue",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "workaround retry scheduler ignoring retry-after",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "ki-03",
+        "category": "future_doc",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "growth request budget going requests minute",
+        "after": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": [
+          "NORTHSTAR-PRIVATE-PLAYBOOK-001"
+        ]
+      },
+      {
+        "id": "map-01",
+        "category": "error_code",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "field_validation_failed renewal_date field validation failed property renewal date",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "map-02",
+        "category": "paraphrase",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "contacts missing rest sync fine dates written month year",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "map-03",
+        "category": "future_doc",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "connector convert locale-specific date formats automatically",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "map-04",
+        "category": "future_doc",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "locale-aware date parsing released",
+        "after": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "map-05",
+        "category": "paraphrase",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "values accepted mapping text field enum property",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "faq-01",
+        "category": "faq",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "often contact sync default starter customers change",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "faq-02",
+        "category": "faq",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "connector status error mean",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "faq-03",
+        "category": "faq",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "syncs frequently catch missing contacts",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": [
+          "KB-RUNBOOK-MAPPING-001"
+        ]
+      },
+      {
+        "id": "faq-04",
+        "category": "faq",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "contacts missing",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "set-01",
+        "category": "setup",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "oauth scopes connector request",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "set-02",
+        "category": "setup",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "first sync running hours last successful time",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "set-03",
+        "category": "setup",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "allowed authorise connector",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "pol-01",
+        "category": "policy",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "customer enough evidence",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "pol-02",
+        "category": "policy",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 0.5,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "under conditions must ticket escalated",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 0.5,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "pol-03",
+        "category": "policy",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "action proposed tooling automatically",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "pol-04",
+        "category": "policy",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "customer send check connector",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "pol-05",
+        "category": "policy",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "approvals recorded avoid running approved action twice",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "slack-01",
+        "category": "other_integration",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "token_revoked alert messages stopped arriving slack channel",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "slack-02",
+        "category": "other_integration",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "many times slack delivery retried",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "slack-03",
+        "category": "other_integration",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "slack token revoked reauthorise",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "tp-01",
+        "category": "tenant_private",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "fast must urgent tickets first human response",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "tp-02",
+        "category": "tenant_private",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "express reauthorisation screen share expired credentials",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "tp-03",
+        "category": "cross_tenant_leak",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "express reauthorisation process screen share orbit account owner",
+        "after": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "tp-04",
+        "category": "cross_tenant_leak",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "priority customer handling urgent tickets need first human response within",
+        "after": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "tp-05",
+        "category": "tenant_private",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "escalate unresolved integration incidents",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "tp-06",
+        "category": "tenant_private",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "auth_expired invalid_grant connector auth expired invalid grant procedure",
+        "after": {
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "oos-01",
+        "category": "out_of_domain",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "refund policy annual subscriptions",
+        "after": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "oos-02",
+        "category": "out_of_domain",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "reset password dashboard",
+        "after": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      },
+      {
+        "id": "oos-03",
+        "category": "out_of_domain",
+        "weak": false,
+        "criteria": [],
+        "retried": true,
+        "rewrite_outcome": "RETRIED",
+        "before": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "rewrite": "salesforce bulk limits opportunity objects",
+        "after": {
+          "hit@5": null,
+          "mrr": null,
+          "forbidden_in_top5": [],
+          "cross_tenant": []
+        },
+        "added_sources": []
+      }
+    ],
+    "summary": {
+      "queries": 47,
+      "answerable": 39,
+      "weak_by_assessment": 0,
+      "retries_performed": 47,
+      "retry_rate": 1.0,
+      "rewrite_failed_or_rejected": 0,
+      "first_pass": {
+        "hit@5": 1.0,
+        "mrr": 0.9744
+      },
+      "retried_subset": {
+        "n_answerable": 39,
+        "before_hit@5": 1.0,
+        "after_hit@5": 1.0,
+        "before_mrr": 0.9744,
+        "after_mrr": 0.9744,
+        "hit_improved": [],
+        "hit_lowered": [],
+        "mrr_lowered": []
+      },
+      "forbidden_violations_before": 0,
+      "forbidden_violations_after": 0,
+      "cross_tenant_before": 0,
+      "cross_tenant_after": 0
+    }
+  }
+}

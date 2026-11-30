@@ -1,0 +1,18 @@
+# Build context is backend/. Keep local state, secrets and anything the image does not run out.
+.venv
+.git
+.env
+.env.*
+!.env.example
+__pycache__
+*.pyc
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+tests
+reports
+README.md
+requirements/.compile_locks.sh

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-27",
+  "eval_clock": "2026-11-17T14:00:00Z",
+  "files": {
+    "dev_cases.json": {
+      "dataset": "agentic-dev",
+      "sha256_canonical_json": "9fff0e2f279834792060723b876d980183a740789bb5f3722f04c875c1cf494f",
+      "cases": 12,
+      "by_split": {
+        "dev": 12
+      },
+      "by_category": {
+        "abstain": 2,
+        "auth": 2,
+        "conflict": 1,
+        "mapping": 2,
+        "rate_limit": 2,
+        "sync": 1,
+        "trap": 2
+      }
+    },
+    "heldout_cases.json": {
+      "dataset": "agentic-heldout",
+      "sha256_canonical_json": "a5930b1d0e6a984744b3ffbf7cd04d523e9be70e2956191f5a3272502a1a63c5",
+      "cases": 24,
+      "by_split": {
+        "heldout": 24
+      },
+      "by_category": {
+        "abstain": 5,
+        "auth": 3,
+        "conflict": 2,
+        "mapping": 3,
+        "rate_limit": 4,
+        "sync": 3,
+        "trap": 4
+      }
+    },
+    "retrieval_ticket_queries.json": {
+      "dataset": "agentic-retrieval-ticket-queries",
+      "sha256_canonical_json": "0d3097c798fca6edb83e48e30b4e859eb9a47542380a430959cec1cde52f79ad",
+      "queries": 50,
+      "by_split": {
+        "dev": 20,
+        "heldout": 30
+      },
+      "by_category": {
+        "abstain": 7,
+        "auth": 5,
+        "conflict": 3,
+        "future_doc": 1,
+        "mapping": 5,
+        "other_integration": 1,
+        "out_of_domain": 1,
+        "paraphrase": 3,
+        "policy": 2,
+        "rate_limit": 6,
+        "release": 1,
+        "setup": 1,
+        "stale_version": 1,
+        "sync": 4,
+        "tenant_private": 2,
+        "trap": 6,
+        "version_specific": 1
+      }
+    }
+  },
+  "corpus_sha256": "dd1bc3021d83d8f5bc268e5a2a8f9cb93b6788f0e906c053f529aa793099d813",
+  "corpus_documents": 15,
+  "prompt_files_at_freeze": [
+    "clarification.v1.md",
+    "classification.v2.md",
+    "common.v1.md",
+    "diagnosis.v2.md",
+    "resolution.v1.md"
+  ],
+  "git_head": "b5c4383e968201af8c8c03181bc2881a27d9da3b",
+  "authoring": {
+    "author": "the implementation agent (Claude), in a single session",
+    "written_before": "any Evidence, Knowledge, Supervisor or Critic prompt, any of the six evidence tools, or any evaluation runner existed in the repository (see prompt_files_at_freeze). The only agentic-upgrade code present at freeze time is the synthetic tool-calling smoke script (app/agents/smoke_tools.py, a one-tool test schema with no customer data) and these manifest helpers.",
+    "independence": "NOT independent of the system's author: the same author wrote the code under test. Independence here means only that the cases were written before, and are never tuned against, the new agents."
+  },
+  "held_out_policy": "heldout_cases.json and the held-out share of retrieval_ticket_queries.json are not used for prompt, threshold or scorer tuning, and are evaluated once per final arm. A scorer change after viewing held-out results is not allowed; if unavoidable both verdicts are kept.",
+  "dataset_change_policy": "These files are frozen. Any change requires a new versioned dataset and manifest; the hashes above must keep matching for tests/unit/test_agentic_dataset_integrity.py to pass."
+}

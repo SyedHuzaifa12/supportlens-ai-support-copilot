@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-motion="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="SupportLens — evidence-grounded support investigation workspace (demo, synthetic data)."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>SupportLens</title>
+    <script>
+      // Apply the saved theme before first paint (avoids a flash). Storage may be unavailable.
+      try {
+        var t = localStorage.getItem('supportlens.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        var m = localStorage.getItem('supportlens.motion');
+        if (m === 'reduce' || m === 'system') document.documentElement.dataset.motion = m;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript
+      ><div style="padding: 24px; font-family: system-ui">SupportLens needs JavaScript.</div></noscript
+    >
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

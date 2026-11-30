@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "purpose": "Integrity pins for the eight evaluation reports that existed before the agentic upgrade. tests/unit/test_report_history_intact.py fails if any of them changes.",
+  "pinned_on": "2026-11-27",
+  "hash_modes": {
+    "text_newline_normalized_sha256": "SHA-256 of the file bytes with CRLF normalised to LF",
+    "day4_json_canonical_sha256_verdicts_only": "SHA-256 of the canonical JSON (sorted keys, compact) without the top-level 'generated_at' and without any check 'detail'. tests/integration/test_day4_safety_eval.py rewrites this file at the end of every complete run, and the 'detail' of its D-CONFLICT check records the winner of a real race. Case identity, passed, and each check's name, metric and ok are locked."
+  },
+  "files": {
+    "reports/retrieval_eval.json": {
+      "hash_mode": "text_newline_normalized_sha256",
+      "sha256": "e3dfb69988a4a7da9aa600ea0dff05cbeae5c097f5af6c4e726753fa3a867823"
+    },
+    "reports/retrieval_eval.md": {
+      "hash_mode": "text_newline_normalized_sha256",
+      "sha256": "aa27a78e0637ab54f0e6aeaf11775d513468f3525e950f77a88f1ae5e89a361a"
+    },
+    "reports/day3_workflow_eval.md": {
+      "hash_mode": "text_newline_normalized_sha256",
+      "sha256": "e6f0c9db57eaf55a9e1ec6b8885d50f236fff67901a87c7a15aa41c88fdbfbb1"
+    },
+    "reports/day3_workflow_live.json": {
+      "hash_mode": "text_newline_normalized_sha256",
+      "sha256": "d4ead3cbacc33c21a5f4e7e656b43fbd6be0d2ccd0fa9bd737c874b72d3ce442"
+    },
+    "reports/day3_workflow_live_original_verdicts.json": {
+      "hash_mode": "text_newline_normalized_sha256",
+      "sha256": "e0246654eaf293aa22ea83fa466150fb652e70c2fdf34e9bdaa14965586ffec7"
+    },
+    "reports/day3_workflow_mocked.json": {
+      "hash_mode": "text_newline_normalized_sha256",
+      "sha256": "c454c52cf232c0b98a52ad95e43d508307c63a71cd30e0b77aba0e372af960b2"
+    },
+    "reports/day4_safety_eval.md": {
+      "hash_mode": "text_newline_normalized_sha256",
+      "sha256": "65164d5ed0baceb94cbccf05eb421e656548808d9538dc7905b3e610cef22d45"
+    },
+    "reports/day4_safety_mocked.json": {
+      "hash_mode": "day4_json_canonical_sha256_verdicts_only",
+      "sha256": "e0481d9468f9d3a1f20488a32fbfb3559c9cb77360289681c51dcb2eb9ddf3dc"
+    }
+  }
+}

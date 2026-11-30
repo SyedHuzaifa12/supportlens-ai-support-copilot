@@ -1,0 +1,618 @@
+{
+  "NS-1001": {
+    "knowledge_citations": [
+      {
+        "bm25_rank": 1,
+        "chunk_id": "4cbc05f7-187b-5127-9253-05e131612ace",
+        "dense_rank": 2,
+        "document_id": "dbfc1cb1-5692-5d1a-8cfa-0322e8a227dd",
+        "document_title": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation",
+        "document_type": "runbook",
+        "evidence_id": "kb:4cbc05f7-187b-5127-9253-05e131612ace",
+        "excerpt": "- Connector status is `auth_expired`.\n- Sync events or logs show the error code `invalid_grant` (the CRM provider rejected the stored refresh token).\n- Syncing stopped at a specific time and every later attempt fails with the same error.",
+        "final_rank": 1,
+        "integration_key": "crm_sync",
+        "matched_queries": 4,
+        "product_version": null,
+        "rerank_score": 6.0,
+        "rrf_score": 0.03252247488101534,
+        "score": 6.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+        "source_id": "KB-RUNBOOK-AUTH-001"
+      },
+      {
+        "bm25_rank": 2,
+        "chunk_id": "a172e2bc-1565-5268-b031-e2b1dfd07a9d",
+        "dense_rank": 1,
+        "document_id": "dbfc1cb1-5692-5d1a-8cfa-0322e8a227dd",
+        "document_title": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation",
+        "document_type": "runbook",
+        "evidence_id": "kb:a172e2bc-1565-5268-b031-e2b1dfd07a9d",
+        "excerpt": "1. Confirm the evidence: connector status `auth_expired` and `invalid_grant` in recent sync events.\n2. The connector must be **reauthorised with a fresh OAuth consent** by a CRM administrator: Settings > Integrations > CRM Contact Sync > **Disconnect**, then **Connect** and approve the consent screen again.\n3. The **Retry connection** button does not help: it reuses the stored (revoked) refresh token and fails with `invalid_grant` again.\n4. After reauthorisation the status returns to `connected` and the next scheduled sync runs automatically.",
+        "final_rank": 2,
+        "integration_key": "crm_sync",
+        "matched_queries": 4,
+        "product_version": null,
+        "rerank_score": 6.0,
+        "rrf_score": 0.03252247488101534,
+        "score": 6.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Resolution",
+        "source_id": "KB-RUNBOOK-AUTH-001"
+      },
+      {
+        "bm25_rank": 1,
+        "chunk_id": "aa668b89-8410-5e36-9b3f-1b1b9c8a98da",
+        "dense_rank": 7,
+        "document_id": "dbfc1cb1-5692-5d1a-8cfa-0322e8a227dd",
+        "document_title": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation",
+        "document_type": "runbook",
+        "evidence_id": "kb:aa668b89-8410-5e36-9b3f-1b1b9c8a98da",
+        "excerpt": "If a CRM administrator reauthorises and the status stays `auth_expired`, escalate to the integrations team with the event IDs of the failed attempts.",
+        "final_rank": 3,
+        "integration_key": "crm_sync",
+        "matched_queries": 3,
+        "product_version": null,
+        "rerank_score": 5.0,
+        "rrf_score": 0.03131881575727918,
+        "score": 5.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Escalation",
+        "source_id": "KB-RUNBOOK-AUTH-001"
+      },
+      {
+        "bm25_rank": 2,
+        "chunk_id": "31020e24-6174-54e4-8a3f-c5ca961ab7a6",
+        "dense_rank": 2,
+        "document_id": "dbfc1cb1-5692-5d1a-8cfa-0322e8a227dd",
+        "document_title": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation",
+        "document_type": "runbook",
+        "evidence_id": "kb:31020e24-6174-54e4-8a3f-c5ca961ab7a6",
+        "excerpt": "The connector authenticates with an OAuth refresh token. If that token expires, is revoked by a CRM administrator, or the authorising CRM user is removed, the provider answers `invalid_grant` and the connector cannot obtain a new access token.",
+        "final_rank": 4,
+        "integration_key": "crm_sync",
+        "matched_queries": 3,
+        "product_version": null,
+        "rerank_score": 4.0,
+        "rrf_score": 0.03225806451612903,
+        "score": 4.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Cause",
+        "source_id": "KB-RUNBOOK-AUTH-001"
+      },
+      {
+        "bm25_rank": 6,
+        "chunk_id": "ae7c076e-14c9-53c8-ab27-809f5752b902",
+        "dense_rank": 11,
+        "document_id": "8dfb4e45-7211-5ac6-8e4d-5ec0391c544d",
+        "document_title": "CRM Contact Sync - Field Mapping and Supported Field Types",
+        "document_type": "runbook",
+        "evidence_id": "kb:ae7c076e-14c9-53c8-ab27-809f5752b902",
+        "excerpt": "Each source field is mapped to a CRM property. The connector validates every record against the CRM property type before writing it. A record that fails validation is skipped and counted as rejected; the rest of the batch still syncs. The connector status shows `error` while rejected records remain.",
+        "final_rank": 5,
+        "integration_key": "crm_sync",
+        "matched_queries": 1,
+        "product_version": null,
+        "rerank_score": 4.0,
+        "rrf_score": 0.029236022193768675,
+        "score": 4.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Field Mapping and Supported Field Types > How mapping works",
+        "source_id": "KB-RUNBOOK-MAPPING-001"
+      }
+    ],
+    "retrieval": {
+      "candidate_chunks": 56,
+      "degraded": [],
+      "embedding_model": "fake-hash-embedder",
+      "embedding_revision": "test-rev-1",
+      "filters": {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "integration_key": "crm_sync",
+        "product_version": "4.2"
+      },
+      "final_chunks": 5,
+      "queries_run": 4,
+      "reranker_model": "fake-reranker",
+      "reranker_modes": [
+        "cross_encoder"
+      ],
+      "reranker_revision": "test-rev-1",
+      "retrieval_modes": [
+        "hybrid"
+      ]
+    },
+    "retrieve_calls": [
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.2",
+        "query": "CRM contact sync stopped - blocking our sales team. Our CRM contact sync stopped yesterday. We tried reconnecting the integration, but it still does not sync. This is blocking our sales team.",
+        "query_id_suffix": "q0",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      },
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.2",
+        "query": "invalid_grant auth_expired",
+        "query_id_suffix": "q1",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      },
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.2",
+        "query": "invalid_grant reauthorise connector",
+        "query_id_suffix": "q2",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      },
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.2",
+        "query": "oauth refresh token expired",
+        "query_id_suffix": "q3",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      }
+    ]
+  },
+  "NS-1002": {
+    "knowledge_citations": [
+      {
+        "bm25_rank": 1,
+        "chunk_id": "0846b7e1-062f-5bb5-9caa-61a2db7d73d3",
+        "dense_rank": 1,
+        "document_id": "e3b527a6-bacd-539e-92ad-be4b60c905a8",
+        "document_title": "CRM Contact Sync - Rate Limits and Backoff (version 4.2)",
+        "document_type": "runbook",
+        "evidence_id": "kb:0846b7e1-062f-5bb5-9caa-61a2db7d73d3",
+        "excerpt": "- Connector status is `rate_limited`.\n- Sync events show HTTP 429 (`http_429`) with a `Retry-After` value.\n- Logs show repeated retries in quick succession, and contacts arrive late or are delayed.",
+        "final_rank": 1,
+        "integration_key": "crm_sync",
+        "matched_queries": 3,
+        "product_version": "4.2",
+        "rerank_score": 6.0,
+        "rrf_score": 0.03278688524590164,
+        "score": 6.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Symptoms",
+        "source_id": "KB-RUNBOOK-RATELIMIT-002"
+      },
+      {
+        "bm25_rank": 1,
+        "chunk_id": "4457128a-a037-57d5-a123-ffa4bdc80dfd",
+        "dense_rank": 1,
+        "document_id": "2c2948a5-8a40-53a5-81ab-05df17f6b21a",
+        "document_title": "CRM Contact Sync - Setup and Initial Sync",
+        "document_type": "runbook",
+        "evidence_id": "kb:4457128a-a037-57d5-a123-ffa4bdc80dfd",
+        "excerpt": "The first sync imports all contacts in batches. Large accounts can take several hours; the status shows `connected` while it runs. A connector that has never completed a sync has no \"last successful sync\" timestamp, which is normal during the first run.",
+        "final_rank": 2,
+        "integration_key": "crm_sync",
+        "matched_queries": 1,
+        "product_version": null,
+        "rerank_score": 6.0,
+        "rrf_score": 0.03278688524590164,
+        "score": 6.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Setup and Initial Sync > Initial sync",
+        "source_id": "KB-RUNBOOK-SETUP-001"
+      },
+      {
+        "bm25_rank": 5,
+        "chunk_id": "fd15f64b-b303-5e35-a7b6-086a53545504",
+        "dense_rank": 5,
+        "document_id": "e3b527a6-bacd-539e-92ad-be4b60c905a8",
+        "document_title": "CRM Contact Sync - Rate Limits and Backoff (version 4.2)",
+        "document_type": "runbook",
+        "evidence_id": "kb:fd15f64b-b303-5e35-a7b6-086a53545504",
+        "excerpt": "1. Honour the `Retry-After` header: do not send another request before it elapses.\n2. If no `Retry-After` is present, use bounded exponential backoff: wait 60s, 120s, 240s, 480s, 900s (cap), with random jitter of up to 20 percent.\n3. Make at most 5 retries per sync window, then stop and wait for the next scheduled sync.\n4. Never retry in a tight loop; repeated rapid retries extend the rate-limit penalty.",
+        "final_rank": 3,
+        "integration_key": "crm_sync",
+        "matched_queries": 2,
+        "product_version": "4.2",
+        "rerank_score": 6.0,
+        "rrf_score": 0.03076923076923077,
+        "score": 6.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Correct behaviour on HTTP 429",
+        "source_id": "KB-RUNBOOK-RATELIMIT-002"
+      },
+      {
+        "bm25_rank": 3,
+        "chunk_id": "3499f406-8135-5c70-9b12-16fdb9fcf802",
+        "dense_rank": 1,
+        "document_id": "278dda2b-2e26-56a9-ba8c-ad473ce14541",
+        "document_title": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0",
+        "document_type": "known_issue",
+        "evidence_id": "kb:3499f406-8135-5c70-9b12-16fdb9fcf802",
+        "excerpt": "After an HTTP 429, the 4.2.0 retry scheduler can schedule retries about 60 to 90 seconds apart even when the response carried a longer `Retry-After` (for example 900 seconds). The early retries are rejected with 429 again, which extends the rate-limit penalty and delays the next successful sync.",
+        "final_rank": 4,
+        "integration_key": "crm_sync",
+        "matched_queries": 3,
+        "product_version": "4.2",
+        "rerank_score": 5.0,
+        "rrf_score": 0.032266458495966696,
+        "score": 5.0,
+        "score_kind": "cross_encoder",
+        "section_path": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Description",
+        "source_id": "KB-KNOWN-ISSUE-0042"
+      },
+      {
+        "bm25_rank": 5,
+        "chunk_id": "373f2cc1-e3b5-5ee9-9aba-c367590ae5ab",
+        "dense_rank": null,
+        "document_id": "8dfb4e45-7211-5ac6-8e4d-5ec0391c544d",
+        "document_title": "CRM Contact Sync - Field Mapping and Supported Field Types",
+        "document_type": "runbook",
+        "evidence_id": "kb:373f2cc1-e3b5-5ee9-9aba-c367590ae5ab",
+        "excerpt": "1. Identify the affected property from the validation error in the sync event or log.\n2. Either change the source data to the required format (for dates, ISO-8601) or change the mapping so the types are compatible.\n3. After correcting the mapping or data, the rejected records sync at the next scheduled run.\n4. If the format cannot be changed on the customer side, escalate with the property name, the sample values and the rejected record count.",
+        "final_rank": 5,
+        "integration_key": "crm_sync",
+        "matched_queries": 1,
+        "product_version": null,
+        "rerank_score": 5.0,
+        "rrf_score": 0.015384615384615385,
+        "score": 5.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Field Mapping and Supported Field Types > Resolution",
+        "source_id": "KB-RUNBOOK-MAPPING-001"
+      }
+    ],
+    "retrieval": {
+      "candidate_chunks": 56,
+      "degraded": [],
+      "embedding_model": "fake-hash-embedder",
+      "embedding_revision": "test-rev-1",
+      "filters": {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "integration_key": "crm_sync",
+        "product_version": "4.2"
+      },
+      "final_chunks": 5,
+      "queries_run": 4,
+      "reranker_model": "fake-reranker",
+      "reranker_modes": [
+        "cross_encoder"
+      ],
+      "reranker_revision": "test-rev-1",
+      "retrieval_modes": [
+        "hybrid"
+      ]
+    },
+    "retrieve_calls": [
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.2",
+        "query": "Contacts arriving hours late, sync keeps retrying. Since this morning new contacts are arriving in our CRM hours late and sometimes not at all. The sync dashboard shows it retrying over and over. We haven't changed anything on our side.",
+        "query_id_suffix": "q0",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      },
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.2",
+        "query": "http_429 rate_limited",
+        "query_id_suffix": "q1",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      },
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.2",
+        "query": "HTTP 429 Retry-After backoff",
+        "query_id_suffix": "q2",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      },
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.2",
+        "query": "retry scheduler ignores Retry-After",
+        "query_id_suffix": "q3",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      }
+    ]
+  },
+  "NS-1003": {
+    "knowledge_citations": [
+      {
+        "bm25_rank": 2,
+        "chunk_id": "373f2cc1-e3b5-5ee9-9aba-c367590ae5ab",
+        "dense_rank": 4,
+        "document_id": "8dfb4e45-7211-5ac6-8e4d-5ec0391c544d",
+        "document_title": "CRM Contact Sync - Field Mapping and Supported Field Types",
+        "document_type": "runbook",
+        "evidence_id": "kb:373f2cc1-e3b5-5ee9-9aba-c367590ae5ab",
+        "excerpt": "1. Identify the affected property from the validation error in the sync event or log.\n2. Either change the source data to the required format (for dates, ISO-8601) or change the mapping so the types are compatible.\n3. After correcting the mapping or data, the rejected records sync at the next scheduled run.\n4. If the format cannot be changed on the customer side, escalate with the property name, the sample values and the rejected record count.",
+        "final_rank": 1,
+        "integration_key": "crm_sync",
+        "matched_queries": 3,
+        "product_version": null,
+        "rerank_score": 8.0,
+        "rrf_score": 0.031754032258064516,
+        "score": 8.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Field Mapping and Supported Field Types > Resolution",
+        "source_id": "KB-RUNBOOK-MAPPING-001"
+      },
+      {
+        "bm25_rank": 1,
+        "chunk_id": "9b44a56b-d28a-5448-975e-5bb672328107",
+        "dense_rank": 1,
+        "document_id": "30051c8f-b9a0-5a44-ac80-4747397bee48",
+        "document_title": "CRM Contact Sync - Frequently Asked Questions",
+        "document_type": "faq",
+        "evidence_id": "kb:9b44a56b-d28a-5448-975e-5bb672328107",
+        "excerpt": "The most common reasons are validation errors in field mappings and a paused connector. Check the connector status and the recent sync events before anything else.",
+        "final_rank": 2,
+        "integration_key": "crm_sync",
+        "matched_queries": 3,
+        "product_version": null,
+        "rerank_score": 8.0,
+        "rrf_score": 0.03278688524590164,
+        "score": 8.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Frequently Asked Questions > Why are contacts missing in the CRM?",
+        "source_id": "KB-FAQ-SYNC-001"
+      },
+      {
+        "bm25_rank": 3,
+        "chunk_id": "ae7c076e-14c9-53c8-ab27-809f5752b902",
+        "dense_rank": 3,
+        "document_id": "8dfb4e45-7211-5ac6-8e4d-5ec0391c544d",
+        "document_title": "CRM Contact Sync - Field Mapping and Supported Field Types",
+        "document_type": "runbook",
+        "evidence_id": "kb:ae7c076e-14c9-53c8-ab27-809f5752b902",
+        "excerpt": "Each source field is mapped to a CRM property. The connector validates every record against the CRM property type before writing it. A record that fails validation is skipped and counted as rejected; the rest of the batch still syncs. The connector status shows `error` while rejected records remain.",
+        "final_rank": 3,
+        "integration_key": "crm_sync",
+        "matched_queries": 3,
+        "product_version": null,
+        "rerank_score": 8.0,
+        "rrf_score": 0.031746031746031744,
+        "score": 8.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Field Mapping and Supported Field Types > How mapping works",
+        "source_id": "KB-RUNBOOK-MAPPING-001"
+      },
+      {
+        "bm25_rank": 4,
+        "chunk_id": "157fe5af-4559-5883-8e40-34f432fe91ce",
+        "dense_rank": 2,
+        "document_id": "8dfb4e45-7211-5ac6-8e4d-5ec0391c544d",
+        "document_title": "CRM Contact Sync - Field Mapping and Supported Field Types",
+        "document_type": "runbook",
+        "evidence_id": "kb:157fe5af-4559-5883-8e40-34f432fe91ce",
+        "excerpt": "- Error code `field_validation_failed` on sync events.\n- Logs name the property and the offending value, for example property `renewal_date` with value `31/12/2026`.\n- A small share of contacts is missing in the CRM while most sync normally.",
+        "final_rank": 4,
+        "integration_key": "crm_sync",
+        "matched_queries": 3,
+        "product_version": null,
+        "rerank_score": 7.0,
+        "rrf_score": 0.031754032258064516,
+        "score": 7.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Field Mapping and Supported Field Types > Symptoms of a mapping mismatch",
+        "source_id": "KB-RUNBOOK-MAPPING-001"
+      },
+      {
+        "bm25_rank": 6,
+        "chunk_id": "4cbc05f7-187b-5127-9253-05e131612ace",
+        "dense_rank": 6,
+        "document_id": "dbfc1cb1-5692-5d1a-8cfa-0322e8a227dd",
+        "document_title": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation",
+        "document_type": "runbook",
+        "evidence_id": "kb:4cbc05f7-187b-5127-9253-05e131612ace",
+        "excerpt": "- Connector status is `auth_expired`.\n- Sync events or logs show the error code `invalid_grant` (the CRM provider rejected the stored refresh token).\n- Syncing stopped at a specific time and every later attempt fails with the same error.",
+        "final_rank": 5,
+        "integration_key": "crm_sync",
+        "matched_queries": 1,
+        "product_version": null,
+        "rerank_score": 6.0,
+        "rrf_score": 0.030303030303030304,
+        "score": 6.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Authentication Failures and OAuth Reauthorisation > Symptoms",
+        "source_id": "KB-RUNBOOK-AUTH-001"
+      }
+    ],
+    "retrieval": {
+      "candidate_chunks": 42,
+      "degraded": [],
+      "embedding_model": "fake-hash-embedder",
+      "embedding_revision": "test-rev-1",
+      "filters": {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "integration_key": "crm_sync",
+        "product_version": "4.1"
+      },
+      "final_chunks": 5,
+      "queries_run": 3,
+      "reranker_model": "fake-reranker",
+      "reranker_modes": [
+        "cross_encoder"
+      ],
+      "reranker_revision": "test-rev-1",
+      "retrieval_modes": [
+        "hybrid"
+      ]
+    },
+    "retrieve_calls": [
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.1",
+        "query": "Some contacts missing from CRM after mapping change. Some of our contacts have not shown up in the CRM since we edited a field mapping on Monday, and the sync page now shows an error status. Can you help us find out why?",
+        "query_id_suffix": "q0",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      },
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.1",
+        "query": "field_validation_failed error",
+        "query_id_suffix": "q1",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      },
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": "crm_sync",
+        "product_version": "4.1",
+        "query": "field validation failed renewal_date date format",
+        "query_id_suffix": "q2",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      }
+    ]
+  },
+  "NS-1004": {
+    "knowledge_citations": [
+      {
+        "bm25_rank": 1,
+        "chunk_id": "373f2cc1-e3b5-5ee9-9aba-c367590ae5ab",
+        "dense_rank": 9,
+        "document_id": "8dfb4e45-7211-5ac6-8e4d-5ec0391c544d",
+        "document_title": "CRM Contact Sync - Field Mapping and Supported Field Types",
+        "document_type": "runbook",
+        "evidence_id": "kb:373f2cc1-e3b5-5ee9-9aba-c367590ae5ab",
+        "excerpt": "1. Identify the affected property from the validation error in the sync event or log.\n2. Either change the source data to the required format (for dates, ISO-8601) or change the mapping so the types are compatible.\n3. After correcting the mapping or data, the rejected records sync at the next scheduled run.\n4. If the format cannot be changed on the customer side, escalate with the property name, the sample values and the rejected record count.",
+        "final_rank": 1,
+        "integration_key": "crm_sync",
+        "matched_queries": 1,
+        "product_version": null,
+        "rerank_score": 3.0,
+        "rrf_score": 0.030886196246139225,
+        "score": 3.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Field Mapping and Supported Field Types > Resolution",
+        "source_id": "KB-RUNBOOK-MAPPING-001"
+      },
+      {
+        "bm25_rank": 5,
+        "chunk_id": "9bd013fc-5b12-5dbf-9342-92c0cca4a143",
+        "dense_rank": null,
+        "document_id": "e3b527a6-bacd-539e-92ad-be4b60c905a8",
+        "document_title": "CRM Contact Sync - Rate Limits and Backoff (version 4.2)",
+        "document_type": "runbook",
+        "evidence_id": "kb:9bd013fc-5b12-5dbf-9342-92c0cca4a143",
+        "excerpt": "- Wait until the cooldown (`Retry-After`) has passed. The connector resumes at the next scheduled sync.\n- Reduce the batch size (default 200) or the sync frequency if the account regularly exceeds its request budget.\n- A support-triggered sync retry is allowed only after the cooldown has elapsed and with approval; see KB-POLICY-ACTIONS-001.\n- If retries ignore `Retry-After`, check KB-KNOWN-ISSUE-0042 first.",
+        "final_rank": 2,
+        "integration_key": "crm_sync",
+        "matched_queries": 1,
+        "product_version": "4.2",
+        "rerank_score": 3.0,
+        "rrf_score": 0.015384615384615385,
+        "score": 3.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Rate Limits and Backoff (version 4.2) > Resolution",
+        "source_id": "KB-RUNBOOK-RATELIMIT-002"
+      },
+      {
+        "bm25_rank": 2,
+        "chunk_id": "7c7f5445-2443-5c92-b1eb-5e87ef1ff50e",
+        "dense_rank": 10,
+        "document_id": "9c8bad67-60b5-5790-92c9-21fd8dac4cd5",
+        "document_title": "Support Troubleshooting and Escalation Policy",
+        "document_type": "policy",
+        "evidence_id": "kb:7c7f5445-2443-5c92-b1eb-5e87ef1ff50e",
+        "excerpt": "- The available evidence is missing, contradictory or does not match any documented symptom.\n- The customer reports data loss or a security concern.\n- A documented resolution was applied and the problem persists.\n- Priority is `urgent` and no confirmed cause exists after the first investigation.",
+        "final_rank": 3,
+        "integration_key": null,
+        "matched_queries": 1,
+        "product_version": null,
+        "rerank_score": 2.0,
+        "rrf_score": 0.0304147465437788,
+        "score": 2.0,
+        "score_kind": "cross_encoder",
+        "section_path": "Support Troubleshooting and Escalation Policy > When to escalate",
+        "source_id": "KB-POLICY-SUPPORT-001"
+      },
+      {
+        "bm25_rank": 3,
+        "chunk_id": "9b44a56b-d28a-5448-975e-5bb672328107",
+        "dense_rank": 2,
+        "document_id": "30051c8f-b9a0-5a44-ac80-4747397bee48",
+        "document_title": "CRM Contact Sync - Frequently Asked Questions",
+        "document_type": "faq",
+        "evidence_id": "kb:9b44a56b-d28a-5448-975e-5bb672328107",
+        "excerpt": "The most common reasons are validation errors in field mappings and a paused connector. Check the connector status and the recent sync events before anything else.",
+        "final_rank": 4,
+        "integration_key": "crm_sync",
+        "matched_queries": 1,
+        "product_version": null,
+        "rerank_score": 2.0,
+        "rrf_score": 0.03200204813108039,
+        "score": 2.0,
+        "score_kind": "cross_encoder",
+        "section_path": "CRM Contact Sync - Frequently Asked Questions > Why are contacts missing in the CRM?",
+        "source_id": "KB-FAQ-SYNC-001"
+      },
+      {
+        "bm25_rank": 7,
+        "chunk_id": "f8b3487f-aee3-5766-aa8b-014de16b4c97",
+        "dense_rank": 5,
+        "document_id": "278dda2b-2e26-56a9-ba8c-ad473ce14541",
+        "document_title": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0",
+        "document_type": "known_issue",
+        "evidence_id": "kb:f8b3487f-aee3-5766-aa8b-014de16b4c97",
+        "excerpt": "Wait for the full `Retry-After` interval to pass without manual retries, and reduce the batch size to 100 contacts to lower request volume. A support-triggered retry after the cooldown is acceptable with approval.",
+        "final_rank": 5,
+        "integration_key": "crm_sync",
+        "matched_queries": 1,
+        "product_version": "4.2",
+        "rerank_score": 2.0,
+        "rrf_score": 0.030309988518943745,
+        "score": 2.0,
+        "score_kind": "cross_encoder",
+        "section_path": "Known Issue 0042 - Retry scheduler can ignore Retry-After in 4.2.0 > Workaround",
+        "source_id": "KB-KNOWN-ISSUE-0042"
+      }
+    ],
+    "retrieval": {
+      "candidate_chunks": 17,
+      "degraded": [],
+      "embedding_model": "fake-hash-embedder",
+      "embedding_revision": "test-rev-1",
+      "filters": {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "integration_key": null,
+        "product_version": "4.2"
+      },
+      "final_chunks": 5,
+      "queries_run": 1,
+      "reranker_model": "fake-reranker",
+      "reranker_modes": [
+        "cross_encoder"
+      ],
+      "reranker_revision": "test-rev-1",
+      "retrieval_modes": [
+        "hybrid"
+      ]
+    },
+    "retrieve_calls": [
+      {
+        "as_of": "2026-11-17T14:00:00+00:00",
+        "final_top_k": 5,
+        "integration_key": null,
+        "product_version": "4.2",
+        "query": "Contact data looks off. Something seems off with our contact data after the last update. Can you check what is going on?",
+        "query_id_suffix": "q0",
+        "tenant": "29acbfa4-9aad-5459-81f6-40122b41d50f"
+      }
+    ]
+  }
+}

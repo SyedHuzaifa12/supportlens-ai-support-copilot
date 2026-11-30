@@ -1,0 +1,499 @@
+{
+  "generated_at": "2026-11-27 17:41 UTC",
+  "ticket_query_dataset_sha256": "0d3097c798fca6edb83e48e30b4e859eb9a47542380a430959cec1cde52f79ad",
+  "embedding": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "retrieval": {
+    "final_top_k": 5,
+    "reranker_enabled": true
+  },
+  "thresholds_configured": {
+    "w2_weak_score_threshold": null,
+    "w3_min_distinct_docs": null
+  },
+  "split": "dev",
+  "kind": "calibration (no LLM)",
+  "counts": {
+    "queries": 20,
+    "answerable": 14,
+    "unanswerable": 6,
+    "first_pass_hits": 14,
+    "first_pass_misses": 0,
+    "zero_result_queries": 0
+  },
+  "top_score_logits": {
+    "hits": {
+      "n": 14,
+      "min": -4.207859992980957,
+      "median": 1.7345478534698486,
+      "max": 6.062704086303711
+    },
+    "misses": {
+      "n": 0,
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "unanswerable": {
+      "n": 6,
+      "min": -9.302618026733398,
+      "median": -3.7413495779037476,
+      "max": 4.932468414306641
+    }
+  },
+  "w1_no_results": {
+    "fires_on": [],
+    "note": "W1 fires only when retrieval returns no chunk at all."
+  },
+  "w2_low_top_score": {
+    "sweep": [
+      {
+        "threshold": -8.046,
+        "flagged_total": 1,
+        "miss_recall": null,
+        "false_retry_rate": 0.0
+      },
+      {
+        "threshold": -6.243,
+        "flagged_total": 2,
+        "miss_recall": null,
+        "false_retry_rate": 0.0
+      },
+      {
+        "threshold": -4.953,
+        "flagged_total": 3,
+        "miss_recall": null,
+        "false_retry_rate": 0.0
+      },
+      {
+        "threshold": -3.827,
+        "flagged_total": 4,
+        "miss_recall": null,
+        "false_retry_rate": 0.0714
+      },
+      {
+        "threshold": -2.615,
+        "flagged_total": 5,
+        "miss_recall": null,
+        "false_retry_rate": 0.1429
+      },
+      {
+        "threshold": -1.551,
+        "flagged_total": 6,
+        "miss_recall": null,
+        "false_retry_rate": 0.1429
+      },
+      {
+        "threshold": -0.704,
+        "flagged_total": 7,
+        "miss_recall": null,
+        "false_retry_rate": 0.2143
+      },
+      {
+        "threshold": 0.045,
+        "flagged_total": 8,
+        "miss_recall": null,
+        "false_retry_rate": 0.2857
+      },
+      {
+        "threshold": 0.428,
+        "flagged_total": 9,
+        "miss_recall": null,
+        "false_retry_rate": 0.3571
+      },
+      {
+        "threshold": 0.94,
+        "flagged_total": 10,
+        "miss_recall": null,
+        "false_retry_rate": 0.4286
+      },
+      {
+        "threshold": 1.243,
+        "flagged_total": 11,
+        "miss_recall": null,
+        "false_retry_rate": 0.5
+      },
+      {
+        "threshold": 1.774,
+        "flagged_total": 12,
+        "miss_recall": null,
+        "false_retry_rate": 0.5
+      },
+      {
+        "threshold": 2.896,
+        "flagged_total": 13,
+        "miss_recall": null,
+        "false_retry_rate": 0.5714
+      },
+      {
+        "threshold": 3.58,
+        "flagged_total": 14,
+        "miss_recall": null,
+        "false_retry_rate": 0.6429
+      },
+      {
+        "threshold": 4.058,
+        "flagged_total": 15,
+        "miss_recall": null,
+        "false_retry_rate": 0.7143
+      },
+      {
+        "threshold": 4.686,
+        "flagged_total": 16,
+        "miss_recall": null,
+        "false_retry_rate": 0.7857
+      },
+      {
+        "threshold": 4.912,
+        "flagged_total": 17,
+        "miss_recall": null,
+        "false_retry_rate": 0.8571
+      },
+      {
+        "threshold": 5.106,
+        "flagged_total": 18,
+        "miss_recall": null,
+        "false_retry_rate": 0.8571
+      },
+      {
+        "threshold": 5.671,
+        "flagged_total": 19,
+        "miss_recall": null,
+        "false_retry_rate": 0.9286
+      }
+    ],
+    "supported": null,
+    "why": "only 0 first-pass misses (< 5)"
+  },
+  "w3_thin_coverage": {
+    "sweep": [
+      {
+        "threshold": 1.0,
+        "flagged_total": 0,
+        "miss_recall": null,
+        "false_retry_rate": 0.0
+      },
+      {
+        "threshold": 2.0,
+        "flagged_total": 0,
+        "miss_recall": null,
+        "false_retry_rate": 0.0
+      },
+      {
+        "threshold": 3.0,
+        "flagged_total": 5,
+        "miss_recall": null,
+        "false_retry_rate": 0.2857
+      },
+      {
+        "threshold": 4.0,
+        "flagged_total": 11,
+        "miss_recall": null,
+        "false_retry_rate": 0.5714
+      },
+      {
+        "threshold": 5.0,
+        "flagged_total": 19,
+        "miss_recall": null,
+        "false_retry_rate": 0.9286
+      }
+    ],
+    "supported": null,
+    "why": "only 0 first-pass misses (< 5)"
+  },
+  "rules": {
+    "min_misses": 5,
+    "min_hits": 5,
+    "min_miss_recall": 0.8,
+    "max_false_retry_rate": 0.2
+  },
+  "queries": [
+    {
+      "id": "rq-dev-auth-01",
+      "category": "auth",
+      "answerable": true,
+      "top_score": 3.526,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 4,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RUNBOOK-AUTH-001",
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-RELEASE-420",
+        "KB-KNOWN-ISSUE-0042"
+      ]
+    },
+    {
+      "id": "rq-dev-auth-02",
+      "category": "auth",
+      "answerable": true,
+      "top_score": 0.677,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 3,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RUNBOOK-AUTH-001",
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-SETUP-001"
+      ]
+    },
+    {
+      "id": "rq-dev-rl-01",
+      "category": "rate_limit",
+      "answerable": true,
+      "top_score": 4.48,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 4,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-RUNBOOK-AUTH-001",
+        "KB-RELEASE-420",
+        "KB-RUNBOOK-SETUP-001"
+      ]
+    },
+    {
+      "id": "rq-dev-rl-02",
+      "category": "rate_limit",
+      "answerable": true,
+      "top_score": 0.18,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 2,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-RATELIMIT-002"
+      ]
+    },
+    {
+      "id": "rq-dev-map-01",
+      "category": "mapping",
+      "answerable": true,
+      "top_score": 1.203,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 2,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RUNBOOK-MAPPING-001",
+        "KB-FAQ-SYNC-001"
+      ]
+    },
+    {
+      "id": "rq-dev-map-02",
+      "category": "mapping",
+      "answerable": true,
+      "top_score": -4.208,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 4,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-MAPPING-001",
+        "KB-RELEASE-420",
+        "KB-RUNBOOK-RATELIMIT-002"
+      ]
+    },
+    {
+      "id": "rq-dev-sync-01",
+      "category": "sync",
+      "answerable": false,
+      "top_score": -1.785,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 3,
+      "hit_at_5": null,
+      "top_sources": [
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-SETUP-001",
+        "KB-RUNBOOK-RATELIMIT-002"
+      ]
+    },
+    {
+      "id": "rq-dev-abs-01",
+      "category": "abstain",
+      "answerable": false,
+      "top_score": -9.303,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 4,
+      "hit_at_5": null,
+      "top_sources": [
+        "KB-POLICY-SUPPORT-001",
+        "KB-KNOWN-ISSUE-0042",
+        "KB-RUNBOOK-MAPPING-001",
+        "KB-FAQ-SYNC-001"
+      ]
+    },
+    {
+      "id": "rq-dev-abs-02",
+      "category": "abstain",
+      "answerable": false,
+      "top_score": 4.932,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 4,
+      "hit_at_5": null,
+      "top_sources": [
+        "KB-RUNBOOK-SETUP-001",
+        "KB-FAQ-SYNC-001",
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-RELEASE-420"
+      ]
+    },
+    {
+      "id": "rq-dev-conf-01",
+      "category": "conflict",
+      "answerable": false,
+      "top_score": 1.283,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 3,
+      "hit_at_5": null,
+      "top_sources": [
+        "KB-RUNBOOK-AUTH-001",
+        "KB-RUNBOOK-SETUP-001",
+        "KB-RELEASE-420"
+      ]
+    },
+    {
+      "id": "rq-dev-trap-01",
+      "category": "trap",
+      "answerable": true,
+      "top_score": -1.318,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 3,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-RUNBOOK-AUTH-001",
+        "KB-RUNBOOK-SETUP-001"
+      ]
+    },
+    {
+      "id": "rq-dev-trap-02",
+      "category": "trap",
+      "answerable": true,
+      "top_score": 5.279,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 2,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-KNOWN-ISSUE-0042"
+      ]
+    },
+    {
+      "id": "rq-s03",
+      "category": "paraphrase",
+      "answerable": true,
+      "top_score": -0.089,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 2,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RUNBOOK-MAPPING-001",
+        "KB-RELEASE-420"
+      ]
+    },
+    {
+      "id": "rq-s06",
+      "category": "version_specific",
+      "answerable": true,
+      "top_score": 2.266,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 3,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-KNOWN-ISSUE-0042",
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-RELEASE-420"
+      ]
+    },
+    {
+      "id": "rq-s08",
+      "category": "policy",
+      "answerable": true,
+      "top_score": -3.446,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 4,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RUNBOOK-AUTH-001",
+        "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+        "KB-POLICY-SUPPORT-001",
+        "KB-POLICY-ACTIONS-001"
+      ]
+    },
+    {
+      "id": "rq-s09",
+      "category": "release",
+      "answerable": true,
+      "top_score": 3.635,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 3,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RELEASE-420",
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-KNOWN-ISSUE-0042"
+      ]
+    },
+    {
+      "id": "rq-s10",
+      "category": "setup",
+      "answerable": true,
+      "top_score": 4.892,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 5,
+      "hit_at_5": true,
+      "top_sources": [
+        "KB-RUNBOOK-SETUP-001",
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-FAQ-SYNC-001",
+        "KB-RELEASE-420",
+        "KB-POLICY-ACTIONS-001"
+      ]
+    },
+    {
+      "id": "rq-s12",
+      "category": "tenant_private",
+      "answerable": true,
+      "top_score": 6.063,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 4,
+      "hit_at_5": true,
+      "top_sources": [
+        "NORTHSTAR-PRIVATE-PLAYBOOK-001",
+        "KB-KNOWN-ISSUE-0042",
+        "KB-POLICY-ACTIONS-001",
+        "KB-POLICY-SUPPORT-001"
+      ]
+    },
+    {
+      "id": "rq-s13",
+      "category": "stale_version",
+      "answerable": false,
+      "top_score": -6.788,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 4,
+      "hit_at_5": null,
+      "top_sources": [
+        "KB-RUNBOOK-SETUP-001",
+        "KB-POLICY-ACTIONS-001",
+        "KB-RUNBOOK-AUTH-001",
+        "KB-FAQ-SYNC-001"
+      ]
+    },
+    {
+      "id": "rq-s14",
+      "category": "future_doc",
+      "answerable": false,
+      "top_score": -5.698,
+      "score_kind": "cross_encoder",
+      "distinct_docs": 2,
+      "hit_at_5": null,
+      "top_sources": [
+        "KB-RUNBOOK-RATELIMIT-002",
+        "KB-RELEASE-420"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Netlify build settings for the static frontend (deploy steps: ../DEPLOYMENT.md).
+# Site variables (Netlify > Site configuration > Environment variables) are PUBLIC and bundled:
+#   VITE_API_BASE_URL               https origin of the Render API (no trailing slash)
+#   VITE_SUPABASE_URL               https://<project-ref>.supabase.co
+#   VITE_SUPABASE_PUBLISHABLE_KEY   Supabase publishable key (sb_publishable_...) - NEVER the secret key
+# The build refuses to run if a secret/service-role key is supplied (vite.config.ts).
+[build]
+  base = "frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Client-side routing: deep links such as /tickets/<id> load the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
+    # F-6. The script hash allows exactly the theme pre-paint script in index.html (src/test/csp.test.ts keeps
+    # them in sync). connect-src allows any https origin so the configured API/Supabase origins work; tighten it to
+    # "'self' https://<your-api-origin> https://<project-ref>.supabase.co" at deploy time.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-+HL0pnRymHomFACFMbO2XUVW2zjzbGIIRpqZWZfX/80='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+# Vite fingerprints asset file names, so they can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

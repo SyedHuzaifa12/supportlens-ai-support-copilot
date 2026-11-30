@@ -1,0 +1,112 @@
+/* Phase 5 workspace screens: built only from the existing design tokens (app.css). */
+.text-input,
+.text-area {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font: var(--t-body-sm);
+  min-width: 0;
+}
+.text-area {
+  height: auto;
+  min-height: 96px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+.text-input:focus,
+.text-area:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent);
+}
+.signin {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.signin-title {
+  font: var(--t-section);
+}
+.signin-form {
+  display: grid;
+  gap: 6px;
+}
+.signin-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.signin-row .input,
+.signin-row input {
+  flex: 1 1 200px;
+}
+.signin input.input {
+  color: var(--text);
+}
+.signin-or {
+  text-align: center;
+}
+.saas-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.saas-stack {
+  display: grid;
+  gap: 16px;
+  max-width: 980px;
+}
+.form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: end;
+}
+.ws-card {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.ws-card[aria-current='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.ws-card h3 {
+  font: var(--t-section);
+}
+.usage-row {
+  display: grid;
+  gap: 4px;
+  padding: 8px 0;
+}
+.usage-row .row {
+  justify-content: space-between;
+}
+.secret-once {
+  word-break: break-all;
+  user-select: all;
+}
+.progress-list {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+.progress-list li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font: var(--t-body-sm);
+}
+@media (max-width: 640px) {
+  .signin-row > * {
+    flex: 1 1 100%;
+  }
+}

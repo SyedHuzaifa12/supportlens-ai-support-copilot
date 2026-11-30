@@ -1,0 +1,3 @@
+# Pins CPU-only PyTorch (the default Linux wheel bundles several GB of unused CUDA libraries).
+# The +cpu local version exists only on the PyTorch CPU index, so it cannot be satisfied from PyPI.
+torch==2.14.1+cpu

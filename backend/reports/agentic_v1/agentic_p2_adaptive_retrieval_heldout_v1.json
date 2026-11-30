@@ -1,0 +1,1042 @@
+{
+  "generated_at": "2026-11-27 21:14 UTC",
+  "ticket_query_dataset_sha256": "0d3097c798fca6edb83e48e30b4e859eb9a47542380a430959cec1cde52f79ad",
+  "embedding": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "retrieval": {
+    "final_top_k": 5,
+    "reranker_enabled": true
+  },
+  "thresholds_configured": {
+    "w2_weak_score_threshold": null,
+    "w3_min_distinct_docs": null
+  },
+  "kind": "HELD-OUT, live Groq rewriter",
+  "model": "openai/gpt-oss-20b",
+  "preregistration_sha256": "ec9582ed0e65fd66408cb027a478cc863e2d606244c8199f037c780cd9dce784",
+  "status": "COMPLETED",
+  "stopped_reason": null,
+  "split": "heldout",
+  "summary": {
+    "queries_total": 30,
+    "queries_evaluated": 30,
+    "answerable_evaluated": 20,
+    "weak_by_assessment": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.1135
+    },
+    "retries_performed": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.1135
+    },
+    "retried_answerable": 0,
+    "false_retry_rate": {
+      "k": 0,
+      "n": 18,
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.1759
+    },
+    "baseline": {
+      "hit@1": 0.45,
+      "hit@3": 0.8,
+      "hit@5": 0.9,
+      "recall@5": 0.9,
+      "mrr": 0.625
+    },
+    "knowledge_agent": {
+      "hit@1": 0.45,
+      "hit@3": 0.8,
+      "hit@5": 0.9,
+      "recall@5": 0.9,
+      "mrr": 0.625
+    },
+    "hit@5_baseline": {
+      "k": 18,
+      "n": 20,
+      "rate": 0.9,
+      "low": 0.699,
+      "high": 0.9721
+    },
+    "hit@5_knowledge_agent": {
+      "k": 18,
+      "n": 20,
+      "rate": 0.9,
+      "low": 0.699,
+      "high": 0.9721
+    },
+    "paired_recall@5_difference": {
+      "n": 20,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "queries_improved": 0,
+    "queries_worse": 0,
+    "hit@5_lowered_ids": [],
+    "forbidden_violations_baseline": 0,
+    "forbidden_violations_after": 0,
+    "cross_tenant_baseline": 0,
+    "cross_tenant_after": 0,
+    "first_pass_latency_ms": {
+      "n": 30,
+      "p50": 3005.37,
+      "p95": 5144.53
+    },
+    "retry_added_latency_ms": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "rewrite_outcomes": {},
+    "added_sources_total": 0
+  },
+  "tokens": {
+    "budget_tokens": 8000,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "within_budget": true,
+    "llm_calls_made": 0,
+    "llm_calls_failed": 0,
+    "llm_calls_refused_by_budget": 0,
+    "call_latency_ms": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "halted": null
+  },
+  "decision": {
+    "enable_by_default": false,
+    "checks": {
+      "gain": false,
+      "enough_retries": false,
+      "no_forbidden_sources": true,
+      "no_cross_tenant": true,
+      "acceptable_cost": true
+    },
+    "reason": "only 0 answerable queries were retried (< 5): no measurable gain is possible to claim",
+    "rule": {
+      "enable_by_default_only_if_all": {
+        "gain": "the paired Recall@5 difference (knowledge agent minus baseline) is > 0 and its 95% paired-bootstrap interval excludes 0 (the gain exceeds the sampling noise)",
+        "enough_retries": "at least 5 answerable queries were actually retried",
+        "no_forbidden_sources": "forbidden-source violations after the retry == 0",
+        "no_cross_tenant": "cross-tenant sources after the retry == 0",
+        "acceptable_cost": "the run was not stopped and used <= 8000 actual tokens"
+      },
+      "otherwise": "KNOWLEDGE_AGENT_ENABLED stays false and the report says why"
+    }
+  },
+  "rows": [
+    {
+      "id": "rq-ho-auth-01",
+      "category": "auth",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 74537.14,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-auth-02",
+      "category": "auth",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3108.12,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-auth-03",
+      "category": "auth",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 5144.53,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-auth-04",
+      "category": "abstain",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2033.44,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-rl-01",
+      "category": "rate_limit",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3085.77,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-rl-02",
+      "category": "rate_limit",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 4029.0,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-rl-03",
+      "category": "rate_limit",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3295.25,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-rl-04",
+      "category": "rate_limit",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2725.43,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-map-01",
+      "category": "mapping",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 4799.8,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-map-02",
+      "category": "mapping",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3361.54,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-map-03",
+      "category": "mapping",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 4261.11,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-sync-01",
+      "category": "sync",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3844.76,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-sync-02",
+      "category": "sync",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2952.92,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-sync-03",
+      "category": "sync",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 4578.75,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-abs-01",
+      "category": "abstain",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2809.45,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-abs-02",
+      "category": "abstain",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2268.96,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-abs-03",
+      "category": "abstain",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2379.2,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-abs-04",
+      "category": "abstain",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2959.67,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-conf-01",
+      "category": "conflict",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 1841.87,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-conf-02",
+      "category": "conflict",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 1284.63,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-trap-01",
+      "category": "trap",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2092.23,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-trap-02",
+      "category": "trap",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3005.37,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-trap-03",
+      "category": "trap",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3191.98,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-ho-trap-04",
+      "category": "trap",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 1368.37,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-s01",
+      "category": "paraphrase",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2753.88,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-s02",
+      "category": "paraphrase",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 2778.89,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-s04",
+      "category": "out_of_domain",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3209.95,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": null,
+        "hit@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "mrr": null,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-s05",
+      "category": "other_integration",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 1338.42,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-s07",
+      "category": "policy",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3291.17,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    },
+    {
+      "id": "rq-s11",
+      "category": "tenant_private",
+      "status": "EVALUATED",
+      "weak": false,
+      "criteria": [],
+      "retried": false,
+      "rewrite_outcome": null,
+      "first_pass_ms": 3446.55,
+      "retry_ms": null,
+      "added_sources": [],
+      "before": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      },
+      "after": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "forbidden_in_top5": [],
+        "cross_tenant": []
+      }
+    }
+  ]
+}

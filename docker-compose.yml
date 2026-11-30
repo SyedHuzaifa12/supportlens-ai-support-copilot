@@ -1,10 +1,11 @@
-# SupportLens local stack: PostgreSQL+pgvector, FastAPI API, Streamlit UI.
+# SupportLens local stack: PostgreSQL+pgvector and the FastAPI backend (built from ./backend).
+# The UI is a separate static app in ./frontend (Day 5); it is not part of this stack.
 #
 #   cp .env.example .env
-#   docker compose up --build -d          # starts DB, applies migrations, starts API + UI
+#   docker compose up --build -d          # starts DB, applies migrations, starts the API
 #   docker compose exec api python -m app.seed      # load synthetic data (idempotent)
 #
-# Host ports are configurable (POSTGRES_HOST_PORT / API_HOST_PORT / UI_HOST_PORT in .env).
+# Host ports are configurable (POSTGRES_HOST_PORT / API_HOST_PORT in .env).
 name: supportlens
 
 services:
@@ -28,18 +29,19 @@ services:
 
   api:
     build:
-      context: .
-      dockerfile: docker/Dockerfile.api
+      context: ./backend
+      dockerfile: Dockerfile
     env_file:
       - path: .env
         required: false
     environment:
       # Always address the database by its compose service name from inside the network.
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-supportlens}:${POSTGRES_PASSWORD:-supportlens}@postgres:5432/${POSTGRES_DB:-supportlens}
+      # Local convenience only: a deployment runs migrations as one deliberate pre-deploy step.
       RUN_MIGRATIONS_ON_START: ${RUN_MIGRATIONS_ON_START:-true}
       HF_HOME: /hf-cache
     volumes:
-      # Persistent model cache (see docker/Dockerfile.api). Populated by the explicit prefetch.
+      # Persistent model cache (see backend/Dockerfile). Populated by the explicit prefetch.
       - hf_cache:/hf-cache
     ports:
       - "${API_HOST_PORT:-8000}:8000"
@@ -53,29 +55,6 @@ services:
         - -c
         - "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=4).status == 200 else 1)"
       interval: 10s
-      timeout: 5s
-      retries: 6
-      start_period: 20s
-    restart: unless-stopped
-
-  ui:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile.ui
-    environment:
-      API_BASE_URL: http://api:8000
-    ports:
-      - "${UI_HOST_PORT:-8501}:8501"
-    depends_on:
-      api:
-        condition: service_healthy
-    healthcheck:
-      test:
-        - CMD
-        - python
-        - -c
-        - "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4).status == 200 else 1)"
-      interval: 15s
       timeout: 5s
       retries: 6
       start_period: 20s
